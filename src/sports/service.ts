@@ -10,7 +10,7 @@ import {
   normalizeSchedule,
   normalizeStandings,
 } from './dscore/normalize'
-import type { League, LeaderRow, LeagueGroup, Match, MatchDetail, Standings, TeamRef } from './types'
+import type { League, LeaderRow, LeagueGroup, Match, MatchDetail, StandingRow, Standings, TeamRef } from './types'
 
 // ------------------------------------------------------------------ TTL (sekunde)
 const TTL = {
@@ -64,15 +64,50 @@ export async function getSchedule(leagueId: number, lane: Lane = 'live'): Promis
   return data
 }
 
+/** Tabela izračunata iz rasporeda (pobeda 2, poraz 1, predaja 0) — rezerva kad DScore tabela nije dostupna. */
+function standingsFromMatches(leagueId: number, leagueName: string, matches: Match[], teams: TeamRef[]): Standings {
+  const rows = new Map<number, StandingRow>()
+  const row = (t: TeamRef) => {
+    let r = rows.get(t.id)
+    if (!r) rows.set(t.id, (r = { position: 0, teamId: t.id, name: t.name, logo: t.logo, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, diff: 0, points: 0 }))
+    return r
+  }
+  teams.forEach(row)
+  for (const m of matches) {
+    if (m.status !== 'finished' || m.home.score === null || m.away.score === null) continue
+    const h = row(m.home)
+    const a = row(m.away)
+    h.played++; a.played++
+    h.pointsFor += m.home.score; h.pointsAgainst += m.away.score
+    a.pointsFor += m.away.score; a.pointsAgainst += m.home.score
+    const homeWon = m.home.score > m.away.score
+    const [w, l] = homeWon ? [h, a] : [a, h]
+    w.wins++; l.losses++
+    w.points += 2
+    l.points += m.forfeit ? 0 : 1
+  }
+  const sorted = [...rows.values()]
+    .map((r) => ({ ...r, diff: r.pointsFor - r.pointsAgainst }))
+    .sort((x, y) => y.points - x.points || y.diff - x.diff || y.pointsFor - x.pointsFor || x.name.localeCompare(y.name))
+    .map((r, i) => ({ ...r, position: i + 1 }))
+  return { leagueId, leagueName, rows: sorted, miniTables: [] }
+}
+
 export async function getStandings(leagueId: number): Promise<Standings> {
-  const { data } = await cached<Standings>({
-    key: `standings:${leagueId}`,
-    kind: 'standings',
-    leagueId,
-    ttl: TTL.standings,
-    fetcher: async () => normalizeStandings(await dscoreGet(`leagues/${leagueId}/standings`)),
-  })
-  return data
+  try {
+    const { data } = await cached<Standings>({
+      key: `standings:${leagueId}`,
+      kind: 'standings',
+      leagueId,
+      ttl: TTL.standings,
+      fetcher: async () => normalizeStandings(await dscoreGet(`leagues/${leagueId}/standings`)),
+    })
+    if (data.rows.length) return data
+  } catch {
+    // padamo na izračun iz rasporeda
+  }
+  const { league, teams, matches } = await getSchedule(leagueId)
+  return standingsFromMatches(leagueId, league.name, matches, teams)
 }
 
 // ------------------------------------------------------------------ utakmica

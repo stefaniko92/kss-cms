@@ -1,5 +1,4 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { EXPERIMENTAL_TableFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { rsLatin } from '@payloadcms/translations/languages/rsLatin'
 import path from 'path'
@@ -20,7 +19,10 @@ import { Banners, Redirects, Sponsors } from './collections/SiteExtras'
 import { Categories, Galleries, Tags } from './collections/Taxonomy'
 import { NationalTeams, OrganMembers, People, TeamSeasons } from './collections/Teams'
 import { Tenants } from './collections/Tenants'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { Users } from './collections/Users'
+import { withQuickFilters } from './admin/quickFilters'
+import { kssEditor } from './editor'
 import { AdminTheme } from './globals/AdminTheme'
 
 const filename = fileURLToPath(import.meta.url)
@@ -77,7 +79,7 @@ export default buildConfig({
     supportedLanguages: { 'rs-latin': rsLatin },
     fallbackLanguage: 'rs-latin',
   },
-  collections: withMenuVisibility([
+  collections: withQuickFilters(withMenuVisibility([
     // redosled = redosled grupa u meniju: Sadržaj, Reprezentacije, Takmičenja, Sistem
     Articles,
     Categories,
@@ -99,14 +101,11 @@ export default buildConfig({
     Tenants,
     Redirects,
     SportsCache,
-  ]),
+  ])),
 
   globals: [AdminTheme],
 
-  editor: lexicalEditor({
-    // tabele su potrebne za stare stranice (rasporedi priprema) i neke vesti
-    features: ({ defaultFeatures }) => [...defaultFeatures, EXPERIMENTAL_TableFeature()],
-  }),
+  editor: kssEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
@@ -118,6 +117,21 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
+    // Medija: lokalno na disku (/media); sa S3_BUCKET u okruženju idu na S3 (ili R2/MinIO, preko S3_ENDPOINT).
+    ...(process.env.S3_BUCKET
+      ? [
+          s3Storage({
+            collections: { media: process.env.S3_PUBLIC_URL ? { generateFileURL: ({ filename }) => `${process.env.S3_PUBLIC_URL}/${filename}` } : true },
+            bucket: process.env.S3_BUCKET,
+            config: {
+              region: process.env.S3_REGION || 'eu-central-1',
+              endpoint: process.env.S3_ENDPOINT || undefined,
+              forcePathStyle: Boolean(process.env.S3_ENDPOINT),
+              credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID || '', secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '' },
+            },
+          }),
+        ]
+      : []),
     multiTenantPlugin({
       tenantsSlug: Tenants.slug,
       i18n: {

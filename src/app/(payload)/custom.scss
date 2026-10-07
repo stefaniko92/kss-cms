@@ -1099,3 +1099,164 @@ a.kss-kpi:hover {
     }
   }
 }
+
+/* ------------------------------------------------------------------ gotovi filteri */
+.kss-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+
+  &__label {
+    margin-right: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #98a2b3;
+  }
+  &__chip {
+    padding: 6px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 999px;
+    background: #fff;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    &:hover {
+      border-color: var(--kss-primary);
+      color: var(--kss-primary);
+    }
+    &.is-active {
+      background: var(--kss-primary);
+      border-color: var(--kss-primary);
+      color: var(--kss-primary-contrast);
+      font-weight: 600;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ uređivač teksta */
+.rich-text-lexical__wrap {
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: var(--kss-radius-l);
+  box-shadow: var(--kss-shadow);
+
+  .fixed-toolbar {
+    position: sticky;
+    top: calc(var(--doc-controls-height, 56px) + 1px);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px;
+    background: #f9fafb;
+    border: 0;
+    border-bottom: 1px solid var(--kss-border);
+    border-radius: var(--kss-radius-l) var(--kss-radius-l) 0 0;
+  }
+  .fixed-toolbar__group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .toolbar-popup__button,
+  .toolbar-popup__dropdown {
+    min-width: 34px;
+    height: 34px;
+    border-radius: var(--kss-radius);
+    &:hover {
+      background: color-mix(in srgb, var(--kss-primary) 8%, transparent);
+    }
+    &.active,
+    &.is-active {
+      background: color-mix(in srgb, var(--kss-primary) 14%, transparent);
+      color: var(--kss-primary);
+    }
+  }
+
+  .ContentEditable__root {
+    min-height: 420px;
+    padding: 22px 32px 32px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+    color: #1f2937;
+
+    p {
+      font-family: inherit;
+      margin: 0 0 1em;
+    }
+    h2,
+    h3,
+    h4 {
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 1.4em 0 0.5em;
+      color: #101828;
+    }
+    h2 {
+      font-size: 26px;
+    }
+    h3 {
+      font-size: 21px;
+    }
+    h4 {
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    blockquote {
+      margin: 1.2em 0;
+      padding: 4px 0 4px 18px;
+      border-left: 4px solid var(--kss-accent);
+      color: #475467;
+      font-style: italic;
+    }
+    a {
+      color: var(--kss-primary);
+      text-decoration: underline;
+    }
+    ul,
+    ol {
+      padding-left: 1.4em;
+      margin: 0 0 1em;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 1em 0;
+      td,
+      th {
+        border: 1px solid #d0d5dd;
+        padding: 6px 10px;
+        min-width: 80px;
+      }
+      th {
+        background: #f2f4f7;
+      }
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--kss-border);
+      margin: 1.6em 0;
+    }
+  }
+
+  /* blokovi (galerija, video, okvir…) u editoru kao kartice */
+  .LexicalEditorTheme__block,
+  .lexical-block {
+    border: 1px solid var(--kss-border);
+    border-radius: var(--kss-radius-l);
+    background: #f9fafb;
+  }
+}
+
+.rich-text-lexical .field-description {
+  margin-top: 8px;
+}

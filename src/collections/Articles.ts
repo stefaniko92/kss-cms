@@ -47,7 +47,12 @@ export const Articles: CollectionConfig = {
     { name: 'publishedAt', type: 'date', label: 'Datum objave', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy. HH:mm' } } },
     { name: 'excerpt', type: 'textarea', label: 'Kratak opis' },
     { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Naslovna slika' },
-    { name: 'body', type: 'richText', label: 'Tekst' },
+    {
+      name: 'body',
+      type: 'richText',
+      label: 'Tekst',
+      admin: { description: 'Traka sa alatima je gore. Kucaj „/“ za slike, tabele, video, galeriju, citat, dugme i druge blokove.' },
+    },
     { name: 'gallery', type: 'relationship', relationTo: 'galleries', label: 'Galerija' },
     { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true, label: 'Kategorije' },
     { name: 'tags', type: 'relationship', relationTo: 'tags', hasMany: true, label: 'Oznake' },

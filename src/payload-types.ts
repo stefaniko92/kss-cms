@@ -171,6 +171,9 @@ export interface Article {
   publishedAt?: string | null;
   excerpt?: string | null;
   heroImage?: (number | null) | Media;
+  /**
+   * Traka sa alatima je gore. Kucaj „/“ za slike, tabele, video, galeriju, citat, dugme i druge blokove.
+   */
   body?: {
     root: {
       type: string;
@@ -784,7 +787,18 @@ export interface TeamSeason {
 export interface OrganMember {
   id: number;
   tenant?: (number | null) | Tenant;
-  organ: 'president' | 'vice-presidents' | 'secretary-general' | 'executive-board' | 'supervisory-board' | 'assembly';
+  organ:
+    | 'president'
+    | 'vice-presidents'
+    | 'secretary-general'
+    | 'executive-board'
+    | 'supervisory-board'
+    | 'assembly'
+    | 'commissions';
+  /**
+   * npr. RKS Vojvodine, Sudijska komisija
+   */
+  group?: string | null;
   person: number | Person;
   role: string;
   order?: number | null;
@@ -1369,6 +1383,7 @@ export interface TeamSeasonsSelect<T extends boolean = true> {
 export interface OrganMembersSelect<T extends boolean = true> {
   tenant?: T;
   organ?: T;
+  group?: T;
   person?: T;
   role?: T;
   order?: T;
