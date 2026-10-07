@@ -590,8 +590,17 @@ export interface Document {
     | 'permit'
     | 'anti-doping'
     | 'plan'
+    | 'assembly-decision'
+    | 'ministry'
+    | 'regulation'
+    | 'registration-form'
+    | 'fiba'
     | 'other';
   commission?: ('competition' | 'registration' | 'referees' | 'disciplinary' | 'ukss') | null;
+  /**
+   * npr. „33. sednica Upravnog odbora“
+   */
+  group?: string | null;
   number?: string | null;
   date?: string | null;
   season?: (number | null) | Season;
@@ -1178,6 +1187,7 @@ export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
   type?: T;
   commission?: T;
+  group?: T;
   number?: T;
   date?: T;
   season?: T;

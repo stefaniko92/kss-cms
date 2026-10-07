@@ -23,6 +23,7 @@ export const Media: CollectionConfig = {
       'application/pdf',
       'video/mp4',
       'application/msword',
+      'application/x-cfb', // stari .doc/.xls fajlovi
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       'application/vnd.ms-excel',
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

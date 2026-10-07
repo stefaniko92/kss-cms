@@ -14,6 +14,11 @@ export const DOCUMENT_TYPES = [
   { label: 'Dozvola za sezonu', value: 'permit' },
   { label: 'Antidoping', value: 'anti-doping' },
   { label: 'Plan i program rada', value: 'plan' },
+  { label: 'Odluka Skupštine', value: 'assembly-decision' },
+  { label: 'Dokument ministarstva', value: 'ministry' },
+  { label: 'Pravilnik', value: 'regulation' },
+  { label: 'Obrazac za registraciju', value: 'registration-form' },
+  { label: 'Dokument FIBA', value: 'fiba' },
   { label: 'Ostalo', value: 'other' },
 ]
 
@@ -46,6 +51,7 @@ export const Documents: CollectionConfig = {
         { label: 'Upravni odbor', value: 'ukss' },
       ],
     },
+    { name: 'group', type: 'text', label: 'Grupa', admin: { description: 'npr. „33. sednica Upravnog odbora“' } },
     { name: 'number', type: 'text', label: 'Broj akta' },
     { name: 'date', type: 'date', label: 'Datum', admin: { position: 'sidebar', date: { displayFormat: 'dd.MM.yyyy.' } } },
     { name: 'season', type: 'relationship', relationTo: 'seasons', label: 'Sezona' },

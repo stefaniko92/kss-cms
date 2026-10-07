@@ -9,7 +9,7 @@ import { JSDOM } from 'jsdom'
 import { getPayload } from 'payload'
 
 import { slugify } from '../fields/slug'
-import { parseArgs, wpFetch } from './lib/wp'
+import { createImportContext, parseArgs, wpFetch } from './lib/wp'
 
 const DRY = parseArgs().dry === 'true'
 type Row = { organ: string; name: string; role: string; group?: string }
@@ -23,11 +23,23 @@ async function pageDoc(id: number) {
 }
 
 const rows: Row[] = []
+const photos = new Map<string, string>() // slug osobe → URL fotografije
+const imgOf = (el: Element | null) => {
+  for (let n: Element | null = el; n && n.tagName !== 'BODY' && n.querySelectorAll('h4').length <= 1; n = n.parentElement) {
+    const img = n.querySelector('img[src*="wp-content/uploads"]')
+    if (img) return img.getAttribute('src')
+  }
+  return null
+}
 
 // Upravni odbor (+ predsednik i potpredsednici)
 {
   const doc = await pageDoc(1837)
   const cards = [...doc.querySelectorAll('h4')].map((h) => ({ name: clean(h.textContent), role: clean(h.nextElementSibling?.tagName === 'P' ? h.nextElementSibling.textContent : '') }))
+  for (const h of doc.querySelectorAll('h4')) {
+    const u = imgOf(h)
+    if (u) photos.set(slugify(clean(h.textContent)), u)
+  }
   cards.forEach((c, i) => {
     const role = c.role || 'члан'
     rows.push({ organ: 'executive-board', name: c.name, role: role.replace(/^Председник Кошаркашког савеза Србија$/, 'председник') })
@@ -38,6 +50,10 @@ const rows: Row[] = []
 
 // Generalni sekretar
 rows.push({ organ: 'secretary-general', name: 'Предраг Каначки', role: 'генерални секретар' })
+{
+  const gs = (await pageDoc(1869)).querySelector('img[src*="wp-content/uploads"]')?.getAttribute('src')
+  if (gs) photos.set(slugify('Предраг Каначки'), gs)
+}
 
 // Skupština
 {
@@ -99,6 +115,7 @@ const tenant = (await payload.find({ collection: 'tenants', where: { slug: { equ
 if (!tenant) throw new Error('Sajt "kss" ne postoji')
 await payload.delete({ collection: 'organ-members', where: { tenant: { equals: tenant.id } } })
 
+const ctx = await createImportContext({ payload, tenantId: tenant.id, origin: 'https://kss.rs', withMedia: true, label: 'organs' })
 const cache = new Map<string, number>()
 let created = 0
 for (const [i, r] of rows.entries()) {
@@ -109,11 +126,16 @@ for (const [i, r] of rows.entries()) {
     id = found?.id ?? (await payload.create({ collection: 'people', data: { fullName: r.name, slug, tenant: tenant.id } })).id
     if (!found) created++
     cache.set(slug, id)
+    const url = photos.get(slug)
+    if (url) {
+      const media = await ctx.importMedia(ctx.abs(url), r.name)
+      if (media) await payload.update({ collection: 'people', id, data: { photo: media } })
+    }
   }
   await payload.create({
     collection: 'organ-members',
     data: { organ: r.organ as never, person: id, role: r.role, group: r.group, order: i, tenant: tenant.id },
   })
 }
-console.log({ members: rows.length, newPeople: created })
+console.log({ members: rows.length, newPeople: created, photos: photos.size, ...ctx.stats })
 process.exit(0)
