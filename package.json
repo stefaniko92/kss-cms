@@ -20,6 +20,7 @@
     "media:to-s3": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/media-to-s3.ts",
     "import:documents": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-documents.ts",
     "sync:missing": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/sync-missing.ts",
+    "import:team-photos": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-team-photos.ts",
     "sync:sports": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/sync-sports.ts",
     "verify:access": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/verify-access.ts",
     "test": "pnpm run test:int && pnpm run test:e2e",
