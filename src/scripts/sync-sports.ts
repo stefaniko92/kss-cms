@@ -3,6 +3,8 @@
  *
  * npm run sync:sports -- phases                 # Competition / Season / CompetitionPhase za sajt "lige" iz DScore kategorija
  * npm run sync:sports -- stats league=184       # preuzmi sve odigrane utakmice lige u keš (za statistiku igrača)
+
+ * npm run sync:sports -- stats current            # lige iz menija (tekuća sezona)
  * npm run sync:sports -- stats all              # sve vidljive lige
  *
  * Parametri se zadaju bez "--" (payload run ih guta).
@@ -122,8 +124,12 @@ async function syncPhases() {
 }
 
 async function syncStats() {
-  const leagues = opt.league ? [Number(opt.league)] : args.includes('all') ? (await getAllLeagues()).filter((l) => l.visible).map((l) => l.id) : []
-  if (!leagues.length) throw new Error('Navedi league=ID ili all')
+  const leagues = opt.league
+    ? [Number(opt.league)]
+    : args.includes('current')
+      ? (await getLeagueGroups()).flatMap((g) => g.leagues.map((l) => l.id)) // samo takmičenja iz menija (tekuća sezona)
+      : args.includes('all') ? (await getAllLeagues()).filter((l) => l.visible).map((l) => l.id) : []
+  if (!leagues.length) throw new Error('Navedi league=ID, current ili all')
   for (const id of leagues) {
     let total = 0
     const skip = new Set<number>()
@@ -145,7 +151,7 @@ async function syncStats() {
 if (mode === 'phases') await syncPhases()
 else if (mode === 'stats') await syncStats()
 else {
-  console.error('Koristi: npm run sync:sports -- phases | stats league=ID | stats all')
+  console.error('Koristi: npm run sync:sports -- phases | stats league=ID | stats current | stats all')
   process.exit(1)
 }
 process.exit(0)

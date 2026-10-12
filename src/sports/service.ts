@@ -185,7 +185,8 @@ export async function getLeaders(leagueId: number, opts: { stat?: LeaderStat; li
   const finished = schedule.matches.filter((m) => m.status === 'finished')
 
   // pozadinski dopuna keša (ne čekamo je)
-  if (!syncing.has(leagueId)) {
+  // isključeno po podrazumevanoj vrednosti: masovni pozivi aktiviraju DScore proveru posetioca (DSCORE_AUTO_SYNC=1 za uključivanje)
+  if (process.env.DSCORE_AUTO_SYNC === '1' && !syncing.has(leagueId)) {
     syncing.add(leagueId)
     void syncLeagueMatches(leagueId, { max: 25 })
       .catch(() => null)
