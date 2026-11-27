@@ -58,6 +58,15 @@ function withMenuVisibility(collections: CollectionConfig[]): CollectionConfig[]
   })
 }
 
+// S3_* ima prednost; AWS_* su imena koja Laravel Cloud ubacuje kad se bucket poveže sa okruženjem
+const s3Env = {
+  bucket: process.env.S3_BUCKET || process.env.AWS_BUCKET || '',
+  endpoint: process.env.S3_ENDPOINT || process.env.AWS_ENDPOINT_URL || '',
+  region: process.env.S3_REGION || process.env.AWS_REGION || '',
+  accessKeyId: process.env.S3_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID || '',
+  secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY || '',
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -119,17 +128,17 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
-    // Medija: lokalno na disku (/media); sa S3_BUCKET u okruženju idu na S3 (ili R2/MinIO, preko S3_ENDPOINT).
-    ...(process.env.S3_BUCKET
+    // Medija: lokalno na disku (/media); sa S3_BUCKET (ili AWS_BUCKET, koji Laravel Cloud ubacuje sam) idu na S3/R2/MinIO.
+    ...(s3Env.bucket
       ? [
           s3Storage({
             collections: { media: process.env.S3_PUBLIC_URL ? { generateFileURL: ({ filename }) => `${process.env.S3_PUBLIC_URL}/${filename}` } : true },
-            bucket: process.env.S3_BUCKET,
+            bucket: s3Env.bucket,
             config: {
-              region: process.env.S3_REGION || 'eu-central-1',
-              endpoint: process.env.S3_ENDPOINT || undefined,
-              forcePathStyle: Boolean(process.env.S3_ENDPOINT),
-              credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID || '', secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '' },
+              region: s3Env.region || 'eu-central-1',
+              endpoint: s3Env.endpoint || undefined,
+              forcePathStyle: Boolean(s3Env.endpoint),
+              credentials: { accessKeyId: s3Env.accessKeyId, secretAccessKey: s3Env.secretAccessKey },
             },
           }),
         ]
