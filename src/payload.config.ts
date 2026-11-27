@@ -113,6 +113,8 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+      // upravljane baze (Laravel Cloud, Neon…) primaju samo šifrovanu vezu; lokalno ostaje bez SSL-a
+      ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL || '') || process.env.DATABASE_SSL === 'false' ? undefined : true,
     },
   }),
   sharp,
