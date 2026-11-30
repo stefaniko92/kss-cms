@@ -652,7 +652,12 @@ export interface Banner {
   name: string;
   image: number | Media;
   url?: string | null;
-  slot: 'home-top' | 'sidebar' | 'clubs-strip';
+  /**
+   * Za čitače ekrana i kad se slika ne učita
+   */
+  alt?: string | null;
+  slot: 'home-top' | 'sidebar' | 'clubs-strip' | 'shop';
+  order?: number | null;
   activeFrom?: string | null;
   activeTo?: string | null;
   updatedAt: string;
@@ -668,7 +673,11 @@ export interface Sponsor {
   name: string;
   logo: number | Media;
   url?: string | null;
-  tier?: ('general' | 'official' | 'partner') | null;
+  tier?: ('general' | 'official' | 'partner' | 'media' | 'naming') | null;
+  /**
+   * npr. „Zvanična banka KSS“; prikazuje se uz logo
+   */
+  role?: string | null;
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -1274,7 +1283,9 @@ export interface BannersSelect<T extends boolean = true> {
   name?: T;
   image?: T;
   url?: T;
+  alt?: T;
   slot?: T;
+  order?: T;
   activeFrom?: T;
   activeTo?: T;
   updatedAt?: T;
@@ -1290,6 +1301,7 @@ export interface SponsorsSelect<T extends boolean = true> {
   logo?: T;
   url?: T;
   tier?: T;
+  role?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
