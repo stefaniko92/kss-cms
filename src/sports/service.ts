@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 
 import { cached } from './cache'
 import { dscoreGet, type Lane } from './dscore/client'
+import { fetchV1Results, normalizeV1, v1LeagueIds } from './dscore/v1'
 import {
   normalizeCategories,
   normalizeLeague,
@@ -53,13 +54,24 @@ export async function getAllLeagues(): Promise<League[]> {
 // ------------------------------------------------------------------ jedna liga
 type ScheduleData = { league: League; matches: Match[]; teams: TeamRef[] }
 
+/** Prethodni (i istekli) keš rasporeda: služi da se v1 podaci dopune logotipima, sudijama i linkovima prenosa */
+async function previousSchedule(leagueId: number): Promise<ScheduleData | null> {
+  const payload = await getPayload({ config })
+  const doc = (await payload.find({ collection: 'sports-cache', where: { key: { equals: `schedule:${leagueId}` } }, limit: 1, depth: 0, overrideAccess: true })).docs[0]
+  return (doc?.data as ScheduleData | undefined) ?? null
+}
+
+/** Lige koje partnerski API (v1) pokriva čitaju se odatle, jer javne adrese blokiraju servere */
+export const isV1League = async (leagueId: number) => process.env.DSCORE_USE_V1 !== '0' && (await v1LeagueIds()).has(leagueId)
+
 export async function getSchedule(leagueId: number, lane: Lane = 'live'): Promise<ScheduleData> {
+  const v1 = await isV1League(leagueId)
   const { data } = await cached<ScheduleData>({
     key: `schedule:${leagueId}`,
     kind: 'schedule',
     leagueId,
     ttl: TTL.schedule,
-    fetcher: async () => normalizeSchedule(await dscoreGet(`leagues/${leagueId}`, { lane })),
+    fetcher: async () => (v1 ? normalizeV1(leagueId, await fetchV1Results(leagueId), await previousSchedule(leagueId)) : normalizeSchedule(await dscoreGet(`leagues/${leagueId}`, { lane }))),
   })
   return data
 }
@@ -94,6 +106,11 @@ function standingsFromMatches(leagueId: number, leagueName: string, matches: Mat
 }
 
 export async function getStandings(leagueId: number): Promise<Standings> {
+  // v1 liga nema javnu tabelu (blokirana sa servera): računa se iz rezultata
+  if (await isV1League(leagueId)) {
+    const { league, teams, matches } = await getSchedule(leagueId)
+    return standingsFromMatches(leagueId, league.name, matches, teams)
+  }
   try {
     const { data } = await cached<Standings>({
       key: `standings:${leagueId}`,
