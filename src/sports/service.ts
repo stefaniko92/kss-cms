@@ -15,8 +15,8 @@ import type { League, LeaderRow, LeagueGroup, Match, MatchDetail, StandingRow, S
 // ------------------------------------------------------------------ TTL (sekunde)
 const TTL = {
   leagues: 3600,
-  standings: 120,
-  schedule: 120,
+  standings: 300,
+  schedule: 300,
   matchLive: 15,
   matchScheduled: 300,
   matchFinished: 30 * 24 * 3600,
