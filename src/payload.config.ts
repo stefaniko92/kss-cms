@@ -15,7 +15,7 @@ import { Documents } from './collections/Documents'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { SportsCache } from './collections/SportsCache'
-import { Banners, Redirects, Sponsors } from './collections/SiteExtras'
+import { Banners, Events, Redirects, Sponsors } from './collections/SiteExtras'
 import { Categories, Galleries, Tags } from './collections/Taxonomy'
 import { NationalTeams, OrganMembers, People, TeamSeasons } from './collections/Teams'
 import { Tenants } from './collections/Tenants'
@@ -38,6 +38,7 @@ const tenantCollections: Record<string, AccessGroup> = {
   pages: 'site',
   sponsors: 'site',
   banners: 'site',
+  events: 'content',
   redirects: 'adminOnly',
   documents: 'documents',
   'national-teams': 'teams',
@@ -98,6 +99,7 @@ export default buildConfig({
     Documents,
     Media,
     Banners,
+    Events,
     Sponsors,
     NationalTeams,
     People,

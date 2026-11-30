@@ -18,7 +18,7 @@ const TIER: Record<string, string> = { generalni: 'general', zvanicni: 'official
 const MIME: Record<string, string> = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml' }
 
 const BANNERS: { name: string; slot: 'home-top' | 'sidebar' | 'shop'; url: string; alt: string; file?: string; remote?: string }[] = [
-  { name: 'KSS Media Day', slot: 'home-top', url: '/dogadjaji/media-day', alt: 'KSS Media Day — 28.10.2026. u 13:30, Beogradska arena', remote: 'https://ksss.lovable.app/__l5e/assets-v1/ab29335e-e599-4270-ae6c-618edf054461/media-day-banner.png' },
+  { name: 'KSS Media Day', slot: 'home-top', url: '/dogadjaji/kss-media-day', alt: 'KSS Media Day — 28.10.2026. u 13:30, Beogradska arena', remote: 'https://ksss.lovable.app/__l5e/assets-v1/ab29335e-e599-4270-ae6c-618edf054461/media-day-banner.png' },
   { name: 'KSS Shop', slot: 'shop', url: 'https://shop.kss.rs', alt: 'KSS Shop — zvanična prodavnica', remote: 'https://ksss.lovable.app/__l5e/assets-v1/5b03820d-8f70-4a6c-af18-19678138080a/kss-shop.png' },
   { name: 'Takmičenja KSS', slot: 'sidebar', url: '/lige', alt: 'Takmičenja KSS', file: 'kss_takmicenja-300x255-1.jpg' },
   { name: 'Siguran koš', slot: 'sidebar', url: '/programi/siguran-kos', alt: 'Siguran koš', file: 'siguran_kos-300x226-1.png' },

@@ -75,6 +75,7 @@ export interface Config {
     documents: Document;
     media: Media;
     banners: Banner;
+    events: Event;
     sponsors: Sponsor;
     'national-teams': NationalTeam;
     people: Person;
@@ -102,6 +103,7 @@ export interface Config {
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     banners: BannersSelect<false> | BannersSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     'national-teams': NationalTeamsSelect<false> | NationalTeamsSelect<true>;
     people: PeopleSelect<false> | PeopleSelect<true>;
@@ -665,6 +667,54 @@ export interface Banner {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  title: string;
+  slug?: string | null;
+  date: string;
+  /**
+   * Za događaje koji traju više dana
+   */
+  endDate?: string | null;
+  /**
+   * npr. 18:00
+   */
+  time?: string | null;
+  place?: string | null;
+  type: 'match' | 'competition' | 'event';
+  venue?: ('home' | 'away') | null;
+  /**
+   * Putanja na sajtu (npr. /reprezentacije/muska/seniori) ili cela adresa. Ako ima tekst događaja, prazno polje vodi na stranicu događaja.
+   */
+  link?: string | null;
+  excerpt?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Program, informacije, kontakt. Ako je prazno, događaj nema svoju stranicu.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sponsors".
  */
 export interface Sponsor {
@@ -961,6 +1011,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'banners';
         value: number | Banner;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
       } | null)
     | ({
         relationTo: 'sponsors';
@@ -1288,6 +1342,27 @@ export interface BannersSelect<T extends boolean = true> {
   order?: T;
   activeFrom?: T;
   activeTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  tenant?: T;
+  title?: T;
+  slug?: T;
+  date?: T;
+  endDate?: T;
+  time?: T;
+  place?: T;
+  type?: T;
+  venue?: T;
+  link?: T;
+  excerpt?: T;
+  image?: T;
+  body?: T;
   updatedAt?: T;
   createdAt?: T;
 }
