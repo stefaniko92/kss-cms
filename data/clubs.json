@@ -1,0 +1,1224 @@
+[
+  {
+    "dscoreClubId": 361,
+    "name": "Akademac SC",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2285/logos/ErcLn6pEw0vJHTvnh2VgVZEeFPuyxkdpepQj4M7h.jpg",
+    "logoFile": "361.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 98,
+    "name": "Akademik",
+    "city": "Srbobran",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/165/logos/oUvkjeSXzey7VJ5WRh1hQJgMU883bkeixcl5XMgB.jpg",
+    "logoFile": "98.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 232,
+    "name": "Apač",
+    "city": "Loznica",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/J9M7IzvjCAeAeOh96TsHU5hnrosWo6DyHXzvZ7Ub.jpg",
+    "logoFile": "232.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 200,
+    "name": "Apatin",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2221/logos/aDwVwl08JHvz4gzufY1TR6rTKUSXSa31uV6rkvpx.png",
+    "logoFile": "200.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 233,
+    "name": "Babajić",
+    "city": "Ljig",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/zw8ZHvDN52PNtAkNMwntEx0r4mGDCZgJwWESPCDE.jpg",
+    "logoFile": "233.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 67,
+    "name": "Bagdala",
+    "city": "Kruševac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2181/logos/LhmznuMhNqWcMCFQD0vDL3bCjOyFt862o80eAR7E.png",
+    "logoFile": "67.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 174,
+    "name": "Barajevo Bambi",
+    "city": "Barajevo",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/RugfMGioyyJDSim3IZb3OTcjxmFkA6ekzwO7WySk.jpg",
+    "logoFile": "174.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 64,
+    "name": "Beko",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/260/logos/PP2aAnnlpLKWAl9gEUSa5jftGPEBtLJPHAgscb4o.png",
+    "logoFile": "64.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 211,
+    "name": "Beočin",
+    "city": "Beočin",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/364/logos/ThOMP3RUECali1ptkQTL2Vu57NAfZW1BJPlyxOgn.jpg",
+    "logoFile": "211.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 312,
+    "name": "Beostil",
+    "city": "Beograd",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/1vMz1qQ4VJkvRG25xsn5xleCTvy88RWS53rgBMLR.png",
+    "logoFile": "312.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 166,
+    "name": "Beovuk 72",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/16/logos/v2Cp8qxBNbDbNLfF32pXSsux9tiWUNYsCcYboloq.png",
+    "logoFile": "166.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 175,
+    "name": "Bežanijska kosa",
+    "city": "Beograd",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2223/logos/hrOjWdni6bv4spEKHY3vr8QOUSlJIZHg3djQYssr.png",
+    "logoFile": "175.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 78,
+    "name": "BKK Radnički",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/733/logos/RYye03bv9KEQMQmHRtFuYPwmcaZ7tCW8zpSjxfIm.png",
+    "logoFile": "78.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 5,
+    "name": "Borac",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/12/logos/tGe0uM7rQ7WfII2PctlugVPj17I2QKjzgdBHvbhR.png",
+    "logoFile": "5.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 46,
+    "name": "Borac 016",
+    "city": "Leskovac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1090/logos/eHFfCDDvWON0IY7vBJzHp3OuQUrqQkSGZW530cTc.png",
+    "logoFile": "46.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 39,
+    "name": "Čačak 94",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/137/logos/9pRiXhvDe5t6NVi9wWjs7ZXCqyuiwTKbTmmHd5qa.png",
+    "logoFile": "39.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 234,
+    "name": "Crnokosa",
+    "city": "Kosjerić",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/I7gaejgBlzqXrSywlyzXztmIDZOeD8bJ1Quhoa9o.jpg",
+    "logoFile": "234.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 12,
+    "name": "Crvena zvezda",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/10/logos/qqRmOp2fpcP8HQafb0an6culApkNalI9bBJGs01U.png",
+    "logoFile": "12.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 28,
+    "name": "Crvena zvezda",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/32/logos/giIX7OOiqhEmuQgsQyXXKlfn7wIJ8AbU9OEn1rcQ.png",
+    "logoFile": "28.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 127,
+    "name": "CSK Rolling Thunder",
+    "city": "Smederevska Palanka",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2339/logos/D0KUUVeLSqZFMezroPnGNtOogco2hmX7rJ87km3f.jpg",
+    "logoFile": "127.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 139,
+    "name": "Ćuprija",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/503/logos/UHMR3RPg7yX4OSJDBtJb5Lvwzlo5bIWwpuOclxtP.jpg",
+    "logoFile": "139.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 283,
+    "name": "Danubius",
+    "city": "Novi Sad",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/468/logos/ec798YQpmkxWmjkuChti9S8pDT1IlwbHVSUFylFU.jpg",
+    "logoFile": "283.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 199,
+    "name": "Dinamo",
+    "city": "Pančevo",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/121/logos/25CTmIRvPZ1TJGgFFwnRVYeQt7LabC20RqKETC11.png",
+    "logoFile": "199.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 32,
+    "name": "Duga",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1159/logos/mZjIWO6kUj0jFUiBIRiLHS7xmGyAdL9AAkkuoxuG.png",
+    "logoFile": "32.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 65,
+    "name": "Dunav",
+    "city": "Stari Banovci",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/146/logos/FVrTZXgkD12zSMZhqlfu8mRAiKdrO8QtMlAA7i6p.png",
+    "logoFile": "65.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 190,
+    "name": "Dunav 2014",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1141/logos/fN7ahbv813ROx7gLeP46fvNQOPR1VPLwc4uf8sbt.png",
+    "logoFile": "190.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 45,
+    "name": "Dynamic BG",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/983/logos/fTN04akziNNHFlY81PREfFBNIzebdtJMXogYwnby.png",
+    "logoFile": "45.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 219,
+    "name": "Džez-Basket",
+    "city": "Ruma",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2329/logos/EXRBZ0l8cjhEeLTNgdfqGmKbw1NoXd3BaIemla31.jpg",
+    "logoFile": "219.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 196,
+    "name": "Futog",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/519/logos/Dgl3dGywn3cXsEUFIA9xcXowqNLyDJXzT748qNLu.png",
+    "logoFile": "196.png",
+    "aliases": [
+      "Futog Xcentric IT"
+    ]
+  },
+  {
+    "dscoreClubId": 192,
+    "name": "Hajduk",
+    "city": "Kula",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/aSLHBc9cRuLiFEjGqRX72dBKX082UfGc00O0Vu67.jpg",
+    "logoFile": "192.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 75,
+    "name": "Hercegovac",
+    "city": null,
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/cMQdMN9Rk877BmT4DTyjst76JFCmXXWhybR2IitV.png",
+    "logoFile": "75.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 165,
+    "name": "IBC",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1142/logos/C0NvA9B3LhHTXcU212k6O9FI9xh4ntrNxra7aCHJ.png",
+    "logoFile": "165.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 71,
+    "name": "Imperium Basket",
+    "city": "Leskovac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2337/logos/nokQ78A1OH0XtNX1Rj2S3cik02j0I389OVhUtv6S.png",
+    "logoFile": "71.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 125,
+    "name": "Ivanjica",
+    "city": "Ivanjica",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/691/logos/GdPj3Y3BU4pOwKJc6feJ6xkPJ3NMgyjExm5gFsNX.png",
+    "logoFile": "125.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 216,
+    "name": "Jadran",
+    "city": "Golubinci",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/156/logos/IxzXum0eCmiejJ2souipBCtibEXRb7W3k8In3BTK.png",
+    "logoFile": "216.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 137,
+    "name": "Jagodina",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/131/logos/qjGeqtBSJJOqSIJQvc1AnLQerVGuLPL4sLccIoDR.jpg",
+    "logoFile": "137.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 126,
+    "name": "Jastrebac",
+    "city": "Aleksinac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/966/logos/WDE9qnX900Xhm89r9vXayRvssiKWPRRT2JVRnFsJ.png",
+    "logoFile": "126.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 315,
+    "name": "Jedinstvo",
+    "city": "Novi Bečej",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/514/logos/xctKj3dkTbkvEEtZw9lIyJXPBv9dHfc2bxywTwOJ.jpg",
+    "logoFile": "315.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 56,
+    "name": "Junior",
+    "city": "Niš",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/423/logos/TsLnmKwz8K7IRlSVNtCEbdpMLQCmwZmjXi73CLNl.png",
+    "logoFile": "56.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 89,
+    "name": "Karaburma",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/868/logos/zHL0LLOlzTr4t2Xic1Wdkw5YXlNcUxgZO1sa7zFE.png",
+    "logoFile": "89.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 74,
+    "name": "Klik",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/248/logos/QjNgqnDfk89wo9BIP3ybaobQPL3o6HLlPW0szmmP.png",
+    "logoFile": "74.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 77,
+    "name": "Kolubara Lazarevac 2003",
+    "city": null,
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/nq7eMAD5xFHI1e7I51tQ655XxvBWBr2r54KvFtjP.png",
+    "logoFile": "77.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 61,
+    "name": "Konstantin",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/622/logos/MW75FoAuweb1Z6r4pvmyYIVtVRicI3SYXyoCiTFb.png",
+    "logoFile": "61.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 105,
+    "name": "Korać Akademija 011",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2355/logos/YKgenSVZy6d7ZuoV0LQrIJOmcYf6rOvGGWplS6xI.png",
+    "logoFile": "105.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 30,
+    "name": "Kraljevo",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/512/logos/U1Wf75XnasH42ocXqjuSaaEp48qB174sjXtjb7zi.png",
+    "logoFile": "30.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 252,
+    "name": "Kruševac",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/484/logos/pyecLJmQRmUGVRZZ4PAEKY0xqQinEAbu9VRlKrkt.png",
+    "logoFile": "252.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 187,
+    "name": "LO-015",
+    "city": "Loznica",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2324/logos/mGiFZpcIiyjnNRxXxNNZxZbxHu5Ad0eIgvos7gra.png",
+    "logoFile": "187.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 82,
+    "name": "Loznica",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/144/logos/qz5tH7bWiUqBehp0qtFXsC83SfBwyvsBhOht7uHg.png",
+    "logoFile": "82.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 101,
+    "name": "Mega Super",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/447/logos/Am6B56PpKB2xEhlIERHpL95IK8Qh0zwLgJsSiwEj.png",
+    "logoFile": "101.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 27,
+    "name": "Mega Super",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/982/logos/e2ZLtfNoC5jQuPnRccPLlKp5sVCumsKcIqIsxUKq.png",
+    "logoFile": "27.png",
+    "aliases": [
+      "Mega Superbet"
+    ]
+  },
+  {
+    "dscoreClubId": 44,
+    "name": "Metalac",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/23/logos/XInFTZohHbHDXhEIp3AyTzs8Koo1XGm3chpvOzMM.png",
+    "logoFile": "44.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 318,
+    "name": "Metalac",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2262/logos/NgM1bZHdwm3yRdyL5oFAvaRAVVYjh8AT079bBpLw.jpg",
+    "logoFile": "318.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 228,
+    "name": "Miks",
+    "city": "Majur",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/YFT01L1xdYh7r18T43zmZXZBFPEF5ZzXc1zgYMon.jpg",
+    "logoFile": "228.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 238,
+    "name": "Mileševac",
+    "city": "Prijepolje",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/UJOC4VvBAccILmXxYQhngVLDrvOu5LjKQXgY774g.jpg",
+    "logoFile": "238.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 161,
+    "name": "Mileševka",
+    "city": "Prijepolje",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/4PMRJEHPidbxdLoTfgx56avqXdWPCtLrdJMJYjcj.jpg",
+    "logoFile": "161.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 371,
+    "name": "Mladost",
+    "city": "Ljubovija",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/gVxjCMlI04tY4JQoDBxzmnjUcHHPk3IAdctu3Xyw.jpg",
+    "logoFile": "371.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 140,
+    "name": "Mladost",
+    "city": "Čačak",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/347/logos/T7ai7dUSwLgzRlRiVCLPiJ3o3dhaX1L2rLugKWAv.png",
+    "logoFile": "140.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 213,
+    "name": "Mladost",
+    "city": "Bački Jarak",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/164/logos/pt9yXcfENMSxw6sgIqWnvfCshxUcN75IllMl7j5v.png",
+    "logoFile": "213.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 227,
+    "name": "Mladost 2014",
+    "city": "Ub",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/h3q5sDJbRgB0YcMzUhowZZ64jeuDMRrs7QgPdIu7.jpg",
+    "logoFile": "227.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 316,
+    "name": "Mladost Junior",
+    "city": "Lučani",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/cPH13XwmeXBWISKYVogc5vkztIhOmT3D8wLGkDM2.jpg",
+    "logoFile": "316.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 80,
+    "name": "Mladost SP",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/560/logos/bOWzkRX523EkChzEg5tcwcWDYltYXeLMIL8zxsFQ.png",
+    "logoFile": "80.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 235,
+    "name": "Morava",
+    "city": "Zablaće",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/R8gLPhnEMz4vIKnZiu2qejKZPUHW9gxVxy6lW4vI.jpg",
+    "logoFile": "235.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 253,
+    "name": "N.Orlovi",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2196/logos/oFDFQkKWZeNCF52Wc35wa5NULIz6mcLJiQb5Ft3m.jpg",
+    "logoFile": "253.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 133,
+    "name": "Napredak Junior",
+    "city": "Kruševac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/jFFPBHrg0vnxV0w1l1LPSNBIop9uN9JEVQrcWCc0.jpg",
+    "logoFile": "133.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 68,
+    "name": "Nibak",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/424/logos/XOahtC8Vb3aWmOJIfC26DT3Q9mcAlJJ5cTMs8p6c.png",
+    "logoFile": "68.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 58,
+    "name": "Niš Maxbet",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/280/logos/aPjCyBzh4xSEy7EuQlZgyFpCjcKcMiXkSxYkOgLI.png",
+    "logoFile": "58.png",
+    "aliases": [
+      "Niš"
+    ]
+  },
+  {
+    "dscoreClubId": 189,
+    "name": "Nova Pazova",
+    "city": "Nova Pazova",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/52/logos/IkDB2W1sNqoi9DKTD446Gmc00fXAsZlH5pBQiqGa.jpg",
+    "logoFile": "189.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 51,
+    "name": "Novi Pazar",
+    "city": "Novi Pazar",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/HHbtczWTuhw3c8iw4ch0pC5WKCgiEIXlTgI3lFg1.png",
+    "logoFile": "51.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 162,
+    "name": "Novi Pazar",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2252/logos/o4IMS1B64YzQr18cBhHPReav2fR5kljIZuhP09Ir.jpg",
+    "logoFile": "162.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 34,
+    "name": "Novosadska ŽKA",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1025/logos/4jmudZwPxI4TeYCZxn9tTaXm9EizegqAOQqK01Jv.png",
+    "logoFile": "34.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 220,
+    "name": "Omladinac",
+    "city": "Novi Banovci",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/697/logos/xUsrAtZZuUYQuxLVp3r7YyRRKQ7L6iNVXv8Wcz4l.jpg",
+    "logoFile": "220.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 88,
+    "name": "Paraćin",
+    "city": "Paraćin",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/43/logos/BPW6NVXNrrPPI2kAMCBHvHOdY6Na8WqHuO4jL4cY.jpg",
+    "logoFile": "88.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 131,
+    "name": "Paraćin",
+    "city": "Paraćin",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/ojG6dWIv7ARCXsjSHZyx3hg2rRKfwypNxYwdlxBw.jpg",
+    "logoFile": "131.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 1,
+    "name": "Partizan",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2/logos/QsEIQ8k00qeHMCwI1koxu4uf9kUlv8x9x13OsR0a.png",
+    "logoFile": "1.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 31,
+    "name": "Partizan 1953",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1163/logos/0sOpH04R1M0w8e1IExyN5URRF0veosD0CHtKEPav.png",
+    "logoFile": "31.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 191,
+    "name": "Petrovgrad",
+    "city": "Zrenjanin",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1014/logos/aAlixAnrIrWq67jA44tPmB8I9JHKIaXYBGWSbIFl.jpg",
+    "logoFile": "191.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 73,
+    "name": "Pirot",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/212/logos/lwjQSXfeXZEGWr9wLSSYPVC0f0EEVMfInUMWAt0I.png",
+    "logoFile": "73.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 129,
+    "name": "Plana",
+    "city": "Velika Plana",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/451TT1K1NsPnkr0LROZfwRTlnqkR1oY4tS4sWItZ.jpg",
+    "logoFile": "129.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 152,
+    "name": "Play off",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/599/logos/bVGCBDtSvyrxzgJifXCkxBMcmr5EQzLJGPWELmOu.png",
+    "logoFile": "152.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 239,
+    "name": "Play off doo",
+    "city": "Užice",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/85OogvCAipvE2AmKOIwjth3w4Iz7S9KWYT8MPErT.jpg",
+    "logoFile": "239.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 160,
+    "name": "Play off doo",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/84/logos/9fOmNA4oi3e7V4V1TBOT8jWEGNUWm89hKJXR6uNh.png",
+    "logoFile": "160.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 128,
+    "name": "Polet",
+    "city": "Kraljevo",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/YXF0JbSsaIIm8fGNn3C1IU1PbgXFvCoT5lWhoIFq.jpg",
+    "logoFile": "128.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 134,
+    "name": "Požarevac",
+    "city": "Požarevac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/EMQPBa5mXOdfgtzRluXP7KK7P8Y5i7bPIqc8gX1x.jpg",
+    "logoFile": "134.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 94,
+    "name": "Proleter",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/101/logos/26nQgWg9oNjTfXFpe2wVrIOMQh1zDU1AZkJqaSoe.png",
+    "logoFile": "94.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 79,
+    "name": "Proleter-Naftagas",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/285/logos/j4PUOgfIGZiW603eentwlvSmFFUmKCfqCUWTIPsa.png",
+    "logoFile": "79.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 246,
+    "name": "Prva Petoletka",
+    "city": "Trstenik",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/RgPgxrcPnmniDzExDUsXZNKtJI1GcEayni1BRw3V.jpg",
+    "logoFile": "246.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 204,
+    "name": "Radivoje Korać",
+    "city": "Rumenka",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/169/logos/v0bCc8bkw4pHTlon5PQ6EATKK1wwdUsjlmpvVZPm.png",
+    "logoFile": "204.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 168,
+    "name": "Radnički",
+    "city": "Obrenovac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/115/logos/UF7wgk6TDMY8hQ14B5OjxiaDmeeuZnvo2P7BuH8S.png",
+    "logoFile": "168.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 229,
+    "name": "Radnički VA",
+    "city": "Valjevo",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/vZOAOlqF9DzLUclGfSZsI2PxqG4FeHln1NeLZ9WI.jpg",
+    "logoFile": "229.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 95,
+    "name": "Ras",
+    "city": "Beograd",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/442/logos/ul00Liqdi9Li44pZJOzVY2VtORnar8DsrL3wXcvH.png",
+    "logoFile": "95.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 63,
+    "name": "Ratnici",
+    "city": "Niš",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2297/logos/sIhufnI0cc7IIo3zk5jKrfVcAZu2Fj672a8ZiS59.png",
+    "logoFile": "63.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 173,
+    "name": "Real Beograd",
+    "city": "Beograd",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2321/logos/8fd0m9DMdQRddlON57URlg2HUYgLE6cm0Wb4GeiS.png",
+    "logoFile": "173.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 169,
+    "name": "Rivers BM",
+    "city": "Beograd",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2268/logos/mAdY2seBClcjFyxHuVHGpWM7oPdWiNKg7OEMUfA9.png",
+    "logoFile": "169.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 221,
+    "name": "Ru-koš",
+    "city": "Ruma",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/696/logos/j9fHMpIVAMcGDs6dWwjhqYuxPx0PWuWKYfncN0Nc.png",
+    "logoFile": "221.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 90,
+    "name": "Rudar 1903",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1040/logos/1hhNDbB0u6m4ikXNFM3SudjfiwtGxw2utUdYvYol.png",
+    "logoFile": "90.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 313,
+    "name": "Ruma 92",
+    "city": "Ruma",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/154/logos/ITdz2c8tCMdDBdICr4CJbLxhuK9xUOH4llggo58W.png",
+    "logoFile": "313.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 144,
+    "name": "Šabac",
+    "city": "Šabac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/EwEKE6LoI9ZyTsJyppLJShAyYAwEuS4BUitxMWZo.png",
+    "logoFile": "144.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 272,
+    "name": "Senta",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/558/logos/jQQSfchmiBusEhmN37B3MlXuX85c4npleRXXkDgy.png",
+    "logoFile": "272.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 237,
+    "name": "Sevojno",
+    "city": "Sevojno",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/MDsNlg5PhCHM1TZtgegjd90N8Um68yk31UclgdVP.jpg",
+    "logoFile": "237.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 271,
+    "name": "Sevojno",
+    "city": "Sevojno",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/OlYmZAoDsjbQHh2oTWPECKDJNreit2MsGiJkyLm9.jpg",
+    "logoFile": "271.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 241,
+    "name": "Sivac",
+    "city": "Sivac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/633/logos/PijrtxKTDGigXV6iy4YhnrAapC7kc1QkUSJljlX1.jpg",
+    "logoFile": "241.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 215,
+    "name": "Sivac Sivac",
+    "city": "Sivac",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/784/logos/5NeV5lwxzjsBY1I4QjRdhJCFoSsi9RjQA2alBCZa.jpg",
+    "logoFile": "215.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 270,
+    "name": "SKU Despot 2023",
+    "city": "Gornji Milanovac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/5vXsgDnW9pGuUhtGKp6qxSDYf4u65kaWhZv3S1ER.jpg",
+    "logoFile": "270.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 269,
+    "name": "SKU Pet Plus",
+    "city": "Čajetina",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2372/logos/vDOpbrfi1ySSsmn7ee9PsVAZkMhbXF6rlUxkKuzw.png",
+    "logoFile": "269.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 52,
+    "name": "Sloga",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/29/logos/Qgh52v8VaAWXZsblZfxc6I48UMYbc7pqHSU3Nid7.png",
+    "logoFile": "52.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 254,
+    "name": "Sloga",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/130/logos/oDrvaY78URAENLZy3rPVzYpcOXIaQDhIflzWYO14.jpg",
+    "logoFile": "254.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 33,
+    "name": "Sloga",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/249/logos/xqbGPu8JJvGjNNo5VT9s721W51EwX8U2IlnotLIJ.png",
+    "logoFile": "33.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 188,
+    "name": "Sloven",
+    "city": "Ruma",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/840/logos/6aPKmIwVECosKF03Y8wcatc3AI7aDabsrJYVNdDT.png",
+    "logoFile": "188.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 135,
+    "name": "Smederevo 1953",
+    "city": "Smederevo",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/nTgp6q0SfSmcgU0ddnHLWJ2rOlVgBm9gZbG4TjTQ.png",
+    "logoFile": "135.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 210,
+    "name": "Sombor",
+    "city": "Sombor",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/72/logos/oouUwAtdsCElyJ8t6ldnSl3JKu0FSs9WpwlGGdxp.jpg",
+    "logoFile": "210.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 36,
+    "name": "Sombor BC",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/601/logos/xvvvRfpcu9QMdZB1s4YfjhWcwHJJWNw1Cdtke8QY.png",
+    "logoFile": "36.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 29,
+    "name": "Spartak",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/40/logos/2RXIYkcsEqmkAfYn9QgcUKXpniRE8m3FiuzNl7JP.png",
+    "logoFile": "29.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 92,
+    "name": "SPD Radnički d.o.o.",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/96/logos/Xl1sBQbVjVeXKH2oerKuSmUA3cJUVOadpD2fOBus.png",
+    "logoFile": "92.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 38,
+    "name": "SPD Radnički d.o.o.",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1049/logos/t8gJx30IIceoHYQjOvIFPnQpIcsYxSOOxfExN0VX.png",
+    "logoFile": "38.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 93,
+    "name": "Srbobran",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/785/logos/Hhs0nWwM9XnDmDLInJM1c4X8G5LLjOC3HFiY6ovp.png",
+    "logoFile": "93.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 7,
+    "name": "Srem",
+    "city": "Sremska Mitrovica",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/m7LsLHsppwBoo68xi5lfgS89Y5N4LnPJpQrQOgu0.png",
+    "logoFile": "7.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 85,
+    "name": "Star",
+    "city": "Novi Ledinci",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/871/logos/BBVgroTEpi3pjbG4FB4u69hv68lXsdBUNhqzQTh4.png",
+    "logoFile": "85.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 198,
+    "name": "Stara Pazova",
+    "city": "Stara Pazova",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/464/logos/uVP5W4kWpOysFAMEI18VgbYCVHB2mvW3IWjaZp2X.jpg",
+    "logoFile": "198.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 240,
+    "name": "Student",
+    "city": "Bajina Bašta",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/a85FJuQExg01xggtF0Pe5pcavx0c21tDuyygIOZS.jpg",
+    "logoFile": "240.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 25,
+    "name": "Student",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/87/logos/U1o87deG8fTCTmIYpSgKEW3CjNfmE5bM0A44eQGk.png",
+    "logoFile": "25.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 231,
+    "name": "Student 014",
+    "city": "Valjevo",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/unFCby3z0BVcMGSgwnVG8zVn5VbsrBRlMgmHsTZX.jpg",
+    "logoFile": "231.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 158,
+    "name": "SU Hils Akademija",
+    "city": "Ivanjica",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/5eVyYDcXrIcuanJn79UEr9N2GKN0ilYW3kGVHlXH.jpg",
+    "logoFile": "158.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 370,
+    "name": "SU Priboj 3x3",
+    "city": "Priboj",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/mUOSm4CtRgRvTlaSDUzLx9rBp9SEfCgriK815QpF.jpg",
+    "logoFile": "370.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 259,
+    "name": "Šumadija 2017",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2239/logos/b7WfUqXmFb2ufpr87KUrOkqOXaK8C4qJGID31cA7.jpg",
+    "logoFile": "259.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 142,
+    "name": "Svilajnac",
+    "city": "Svilajnac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/wNnZrBJ6eTYKXaymGPEvIE9Xgv8o6V8UoOpR6W1h.jpg",
+    "logoFile": "142.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 236,
+    "name": "Takovo",
+    "city": "Gornji Milanovac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/z2NXyCn8liE2WTCw0YInoP4p3UuO4kTBPN8FDzJu.jpg",
+    "logoFile": "236.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 195,
+    "name": "Topola",
+    "city": "Bačka Topola",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/69/logos/BnsvRaM1Efs54f538iRaYnGQlyfth5pPv8XdZXQP.png",
+    "logoFile": "195.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 201,
+    "name": "Torpedo",
+    "city": "Odžaci",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2349/logos/m3LL2iDkDAh9RcAFzFaEFekXf8o57u68eaX8QYWo.jpg",
+    "logoFile": "201.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 50,
+    "name": "Trijumf",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1073/logos/YUdgpZbEuFCzglRctKGhb7GvAVUkYFSoNbUhmgV5.png",
+    "logoFile": "50.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 70,
+    "name": "Trstenik",
+    "city": "Trstenik",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/1006/logos/idk9ta8JtgBqP9j5OR8mCk9d0Jqi9TAVMOnhUfPx.png",
+    "logoFile": "70.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 132,
+    "name": "Užice",
+    "city": "Užice",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/1BWDBLW3LLoDcAaXlozCYE7CdfROo9x8zUfmnAV4.jpg",
+    "logoFile": "132.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 214,
+    "name": "Velika Kikinda",
+    "city": "Kikinda",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/209/logos/gLkJgeKs16rQ2VdyW6ENN3qsUvNYHtDh16aWZdip.jpg",
+    "logoFile": "214.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 171,
+    "name": "Vizura",
+    "city": "Beograd",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/713/logos/zWIBdlqVdFPAhIQDkVyITYTr1CLUv9iy0AhVlzTi.png",
+    "logoFile": "171.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 154,
+    "name": "Vlasotince",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/659/logos/ZyRckX7wazhUPzXxyBMVpFFqOenNaSW9a1b5qk5Z.png",
+    "logoFile": "154.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 222,
+    "name": "Vojka",
+    "city": "Vojka",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/978/logos/ZhsAAtxwsv1KnFUCerAHUyS4sgPcWGpUo63haqaC.jpg",
+    "logoFile": "222.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 26,
+    "name": "Vojvodina 021",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/452/logos/Yl7RavmAvUhotl5GGqfDwsSUJ7JjbZCQ507N3V3l.png",
+    "logoFile": "26.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 2,
+    "name": "Vojvodina mts",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/4/logos/OhNB0ISYCm1XH7ZfLBil9yfuot5f4AV4RuOyBIvx.png",
+    "logoFile": "2.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 197,
+    "name": "Vrbas Sport Community",
+    "city": "Vrbas",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/417/logos/lFVTl7t2EmNoo1hC8WYUOeF2jlepeZV3LESG7DVz.jpg",
+    "logoFile": "197.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 43,
+    "name": "Vršac Meridianbet",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/19/logos/zfeCWVD827OyIOuAFuk2Vu1BDNWPq9SLEEjM1rxQ.png",
+    "logoFile": "43.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 202,
+    "name": "Zadrugar",
+    "city": "Lazarevo",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/286/logos/TzcLqUavtgU9bDAvJBdtwB4Aa2RyuiPkuVmzz1iv.jpg",
+    "logoFile": "202.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 40,
+    "name": "Zdravlje Leskovac",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/470/logos/hDpEuuh2R9DAQQssznqfFGDZln2eE5jd1hZvHkHP.png",
+    "logoFile": "40.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 130,
+    "name": "Zekas 75",
+    "city": "Rača",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/Enkv9K7oyBO2yw8mMxGeYppaDBWITObL1yEqOB17.jpg",
+    "logoFile": "130.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 81,
+    "name": "Železničar",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/67/logos/GLZqs86uGXygvnQQXOcmgzDI6JkOpgGxYUI76koq.png",
+    "logoFile": "81.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 226,
+    "name": "Železničar",
+    "city": "Lajkovac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/eh0JIV5sho3J2bk0XNuLcSkZg8s2ytfwM0k3sgPR.jpg",
+    "logoFile": "226.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 159,
+    "name": "Železničar",
+    "city": "Lajkovac",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/8TcWx15D0ql1CH9rjfk5NR3dhN4k3KBVcAehCmgu.jpg",
+    "logoFile": "159.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 124,
+    "name": "Železničar",
+    "city": "Inđija",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/50/logos/ynW7Uzn0nuhic0QXgXcwFaHu7CIDj0wp483lbk6z.png",
+    "logoFile": "124.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 100,
+    "name": "Zemun",
+    "city": "Beograd",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/48/logos/w3bjjyaYS5E2irCeFzfEnT4UmXVXCR9XAryLlmR3.png",
+    "logoFile": "100.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 360,
+    "name": "Zicer 021",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2191/logos/ct3VymJfBKqvbSZmoleXMvL8XEZGm9TZMaJN179j.png",
+    "logoFile": "360.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 164,
+    "name": "Žitko Basket",
+    "city": "Beograd",
+    "logoUrl": "https://new-api.dscore.live/photo/profile_photos/LKoqY6L1FBWCFcXiHHxfCmqSjPvAXAcYeChwxVsC.png",
+    "logoFile": "164.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 293,
+    "name": "ŽKSU KŽK Topolčanka 1946",
+    "city": "Bačka Topola",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2376/logos/mR0eM2B3ilXQtDr8sk1yhS5nI1drRAUsVbJAFIY8.png",
+    "logoFile": "293.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 138,
+    "name": "Zlatar",
+    "city": "Nova Varoš",
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/247/logos/suC7GfMr7Zo0RKPZ7iOzKdudncAjRntOpwJGosRe.jpg",
+    "logoFile": "138.png",
+    "aliases": []
+  },
+  {
+    "dscoreClubId": 178,
+    "name": "Zlatar",
+    "city": null,
+    "logoUrl": "https://api-playerbase.dscore.live/storage/club/2291/logos/yDTKt9aEjFSZ3YuKOkc7fHka83ol7RcQpKx7glge.png",
+    "logoFile": "178.png",
+    "aliases": []
+  }
+]

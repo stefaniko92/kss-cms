@@ -1,5 +1,6 @@
 import * as migration_20261130_224640_baseline from './20261130_224640_baseline';
 import * as migration_20261201_154146_meni from './20261201_154146_meni';
+import * as migration_20261201_221419_klubovi from './20261201_221419_klubovi';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261201_154146_meni.up,
     down: migration_20261201_154146_meni.down,
-    name: '20261201_154146_meni'
+    name: '20261201_154146_meni',
+  },
+  {
+    up: migration_20261201_221419_klubovi.up,
+    down: migration_20261201_221419_klubovi.down,
+    name: '20261201_221419_klubovi'
   },
 ];

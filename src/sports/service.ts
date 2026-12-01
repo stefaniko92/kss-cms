@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import { cached } from './cache'
 import { dscoreGet, type Lane } from './dscore/client'
 import { fetchV1Results, normalizeV1, v1LeagueIds } from './dscore/v1'
+import { withClubLogos } from './clubs'
 import { fetchKssLiveMatch, fetchKssLiveSchedule, isKssLiveLeague, isKssLiveMatch, kssLiveGroups } from './ksslive/leagues'
 import {
   normalizeCategories,
@@ -75,7 +76,11 @@ export async function getSchedule(leagueId: number, lane: Lane = 'live'): Promis
     fetcher: async () => (isKssLiveLeague(leagueId) ? fetchKssLiveSchedule(leagueId) : v1 ? normalizeV1(leagueId, await fetchV1Results(leagueId), await previousSchedule(leagueId)) : normalizeSchedule(await dscoreGet(`leagues/${leagueId}`, { lane }))),
   })
   // stale: izvor nije odgovorio, vraća se poslednji sačuvani raspored
-  return { ...data, updatedAt: fetchedAt, stale }
+  // logotipi iz naših klubova za timove bez logotipa
+  const teams = await withClubLogos(data.teams)
+  const logo = new Map(teams.map((t) => [t.id, t.logo]))
+  const matches = data.matches.map((m) => (logo.get(m.home.id) === m.home.logo && logo.get(m.away.id) === m.away.logo ? m : { ...m, home: { ...m.home, logo: logo.get(m.home.id) ?? m.home.logo }, away: { ...m.away, logo: logo.get(m.away.id) ?? m.away.logo } }))
+  return { ...data, teams, matches, updatedAt: fetchedAt, stale }
 }
 
 /** Tabela izračunata iz rasporeda (pobeda 2, poraz 1, predaja 0) — rezerva kad DScore tabela nije dostupna. */

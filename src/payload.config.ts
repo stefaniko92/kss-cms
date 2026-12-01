@@ -22,6 +22,7 @@ import { Tenants } from './collections/Tenants'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { Users } from './collections/Users'
 import { Navigation } from './collections/Navigation'
+import { Clubs } from './collections/Clubs'
 import { withQuickFilters } from './admin/quickFilters'
 import { kssEditor } from './editor'
 import { AdminTheme } from './globals/AdminTheme'
@@ -102,6 +103,7 @@ export default buildConfig({
     Media,
     Banners,
     Navigation,
+    Clubs,
     Events,
     Sponsors,
     NationalTeams,

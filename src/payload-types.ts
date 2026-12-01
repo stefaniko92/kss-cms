@@ -76,6 +76,7 @@ export interface Config {
     media: Media;
     banners: Banner;
     navigation: Navigation;
+    clubs: Club;
     events: Event;
     sponsors: Sponsor;
     'national-teams': NationalTeam;
@@ -105,6 +106,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     banners: BannersSelect<false> | BannersSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
+    clubs: ClubsSelect<false> | ClubsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     'national-teams': NationalTeamsSelect<false> | NationalTeamsSelect<true>;
@@ -751,6 +753,28 @@ export interface Navigation {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs".
+ */
+export interface Club {
+  id: number;
+  name: string;
+  slug?: string | null;
+  logo?: (number | null) | Media;
+  city?: string | null;
+  /**
+   * Nazivi pod kojima se tim pojavljuje u ligama (sa sponzorom, npr. „Vojvodina MTS"). Služi za povezivanje logotipa.
+   */
+  aliases?: string[] | null;
+  dscoreClubId?: number | null;
+  /**
+   * Koristi se dok logo nije prenet u naše skladište
+   */
+  sourceLogoUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
 export interface Event {
@@ -1099,6 +1123,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'navigation';
         value: number | Navigation;
+      } | null)
+    | ({
+        relationTo: 'clubs';
+        value: number | Club;
       } | null)
     | ({
         relationTo: 'events';
@@ -1488,6 +1516,21 @@ export interface NavigationSelect<T extends boolean = true> {
         hidden?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs_select".
+ */
+export interface ClubsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  logo?: T;
+  city?: T;
+  aliases?: T;
+  dscoreClubId?: T;
+  sourceLogoUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }
