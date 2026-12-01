@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import { cached } from './cache'
 import { dscoreGet, type Lane } from './dscore/client'
 import { fetchV1Results, normalizeV1, v1LeagueIds } from './dscore/v1'
+import { fetchKssLiveMatch, fetchKssLiveSchedule, isKssLiveLeague, isKssLiveMatch, kssLiveGroups } from './ksslive/leagues'
 import {
   normalizeCategories,
   normalizeLeague,
@@ -32,7 +33,7 @@ export async function getLeagueGroups(): Promise<LeagueGroup[]> {
     ttl: TTL.leagues,
     fetcher: async () => normalizeCategories(await dscoreGet('categories')),
   })
-  return data
+  return [...data, ...kssLiveGroups()]
 }
 
 /** Sve lige iz DScore-a (i stare sezone), paginirano. */
@@ -65,13 +66,13 @@ async function previousSchedule(leagueId: number): Promise<ScheduleData | null> 
 export const isV1League = async (leagueId: number) => process.env.DSCORE_USE_V1 !== '0' && (await v1LeagueIds()).has(leagueId)
 
 export async function getSchedule(leagueId: number, lane: Lane = 'live'): Promise<ScheduleData> {
-  const v1 = await isV1League(leagueId)
+  const v1 = !isKssLiveLeague(leagueId) && (await isV1League(leagueId))
   const { data } = await cached<ScheduleData>({
     key: `schedule:${leagueId}`,
     kind: 'schedule',
     leagueId,
     ttl: TTL.schedule,
-    fetcher: async () => (v1 ? normalizeV1(leagueId, await fetchV1Results(leagueId), await previousSchedule(leagueId)) : normalizeSchedule(await dscoreGet(`leagues/${leagueId}`, { lane }))),
+    fetcher: async () => (isKssLiveLeague(leagueId) ? fetchKssLiveSchedule(leagueId) : v1 ? normalizeV1(leagueId, await fetchV1Results(leagueId), await previousSchedule(leagueId)) : normalizeSchedule(await dscoreGet(`leagues/${leagueId}`, { lane }))),
   })
   return data
 }
@@ -107,7 +108,7 @@ function standingsFromMatches(leagueId: number, leagueName: string, matches: Mat
 
 export async function getStandings(leagueId: number): Promise<Standings> {
   // v1 liga nema javnu tabelu (blokirana sa servera): računa se iz rezultata
-  if (await isV1League(leagueId)) {
+  if (isKssLiveLeague(leagueId) || (await isV1League(leagueId))) {
     const { league, teams, matches } = await getSchedule(leagueId)
     return standingsFromMatches(leagueId, league.name, matches, teams)
   }
@@ -134,7 +135,7 @@ export async function getMatch(matchId: number, lane: Lane = 'live'): Promise<Ma
     kind: 'match',
     ttl: (m) => (m.status === 'finished' ? TTL.matchFinished : m.status === 'live' ? TTL.matchLive : TTL.matchScheduled),
     finished: (m) => m.status === 'finished',
-    fetcher: async () => normalizeMatchDetail(await dscoreGet(`contests/${matchId}/statistics`, { lane })),
+    fetcher: async () => (isKssLiveMatch(matchId) ? fetchKssLiveMatch(matchId) : normalizeMatchDetail(await dscoreGet(`contests/${matchId}/statistics`, { lane }))),
   })
   return data
 }

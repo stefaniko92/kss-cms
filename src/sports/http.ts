@@ -1,3 +1,4 @@
+import { isKssLiveLeague } from './ksslive/leagues'
 import { DScoreError } from './dscore/client'
 import { getAllLeagues } from './service'
 
@@ -29,6 +30,7 @@ export const parseId = (raw: string): number | null => {
 
 /** Izlažemo samo lige koje su javno vidljive u DScore-u (ne i interne, npr. "Srbija OSTALO"). */
 export async function isPublicLeague(id: number): Promise<boolean> {
+  if (isKssLiveLeague(id)) return true
   const leagues = await getAllLeagues()
   return leagues.some((l) => l.id === id && l.visible)
 }
