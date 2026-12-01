@@ -21,6 +21,7 @@ import { NationalTeams, OrganMembers, People, TeamSeasons } from './collections/
 import { Tenants } from './collections/Tenants'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { Users } from './collections/Users'
+import { Navigation } from './collections/Navigation'
 import { withQuickFilters } from './admin/quickFilters'
 import { kssEditor } from './editor'
 import { AdminTheme } from './globals/AdminTheme'
@@ -38,6 +39,7 @@ const tenantCollections: Record<string, AccessGroup> = {
   pages: 'site',
   sponsors: 'site',
   banners: 'site',
+  navigation: 'site',
   events: 'content',
   redirects: 'adminOnly',
   documents: 'documents',
@@ -99,6 +101,7 @@ export default buildConfig({
     Documents,
     Media,
     Banners,
+    Navigation,
     Events,
     Sponsors,
     NationalTeams,
@@ -163,7 +166,7 @@ export default buildConfig({
       collections: Object.fromEntries(
         Object.entries(tenantCollections).map(([slug, group]) => [
           slug,
-          { accessResultOverride: groupAccess(group) },
+          { accessResultOverride: groupAccess(group), ...(slug === 'navigation' ? { isGlobal: true } : {}) },
         ]),
       ),
       tenantsArrayField: {

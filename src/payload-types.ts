@@ -75,6 +75,7 @@ export interface Config {
     documents: Document;
     media: Media;
     banners: Banner;
+    navigation: Navigation;
     events: Event;
     sponsors: Sponsor;
     'national-teams': NationalTeam;
@@ -103,6 +104,7 @@ export interface Config {
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     banners: BannersSelect<false> | BannersSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     'national-teams': NationalTeamsSelect<false> | NationalTeamsSelect<true>;
@@ -666,6 +668,88 @@ export interface Banner {
   createdAt: string;
 }
 /**
+ * Glavni meni u zaglavlju sajta. Redosled stavki menjate prevlačenjem.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  items?:
+    | {
+        label: string;
+        /**
+         * Za uže ekrane (npr. „Muška")
+         */
+        short?: string | null;
+        kind: 'link' | 'feature' | 'columns' | 'leagues';
+        /**
+         * Za veliki meni: kuda vodi klik na naslov
+         */
+        link?: {
+          type?: ('url' | 'page' | 'category') | null;
+          /**
+           * Deo sajta („/vesti", „/reprezentacije/muska/seniori") ili ceo link („https://…", otvara se u novom tabu)
+           */
+          url?: string | null;
+          page?: (number | null) | Page;
+          category?: (number | null) | Category;
+        };
+        /**
+         * Ako je prazno, uzima se najnovija fotografija reprezentacije ili rubrike
+         */
+        image?: (number | null) | Media;
+        children?:
+          | {
+              label: string;
+              /**
+               * Kod kolona: ostavite prazno ako je ovo samo naslov kolone
+               */
+              link?: {
+                type?: ('url' | 'page' | 'category') | null;
+                /**
+                 * Deo sajta („/vesti", „/reprezentacije/muska/seniori") ili ceo link („https://…", otvara se u novom tabu)
+                 */
+                url?: string | null;
+                page?: (number | null) | Page;
+                category?: (number | null) | Category;
+              };
+              /**
+               * Samo za vrstu „Kolone sa naslovima"
+               */
+              links?:
+                | {
+                    label: string;
+                    link?: {
+                      type?: ('url' | 'page' | 'category') | null;
+                      /**
+                       * Deo sajta („/vesti", „/reprezentacije/muska/seniori") ili ceo link („https://…", otvara se u novom tabu)
+                       */
+                      url?: string | null;
+                      page?: (number | null) | Page;
+                      category?: (number | null) | Category;
+                    };
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        visibleFrom?: string | null;
+        visibleUntil?: string | null;
+        highlight?: boolean | null;
+        /**
+         * Privremeno ukloni iz menija bez brisanja
+         */
+        hidden?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
@@ -1013,6 +1097,10 @@ export interface PayloadLockedDocument {
         value: number | Banner;
       } | null)
     | ({
+        relationTo: 'navigation';
+        value: number | Navigation;
+      } | null)
+    | ({
         relationTo: 'events';
         value: number | Event;
       } | null)
@@ -1342,6 +1430,64 @@ export interface BannersSelect<T extends boolean = true> {
   order?: T;
   activeFrom?: T;
   activeTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  tenant?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        short?: T;
+        kind?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              url?: T;
+              page?: T;
+              category?: T;
+            };
+        image?: T;
+        children?:
+          | T
+          | {
+              label?: T;
+              link?:
+                | T
+                | {
+                    type?: T;
+                    url?: T;
+                    page?: T;
+                    category?: T;
+                  };
+              links?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          url?: T;
+                          page?: T;
+                          category?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+            };
+        visibleFrom?: T;
+        visibleUntil?: T;
+        highlight?: T;
+        hidden?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
