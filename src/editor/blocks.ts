@@ -22,26 +22,53 @@ export const editorBlocks: Block[] = [
     labels: { singular: 'Galerija slika', plural: 'Galerije slika' },
     fields: [
       {
+        name: 'photos',
+        type: 'upload',
+        relationTo: 'media',
+        hasMany: true,
+        label: 'Fotografije',
+        admin: {
+          description:
+            'Prevucite više fotografija odjednom ili ih izaberite iz biblioteke. Redosled menjate prevlačenjem. Opis ispod slike je njen „Alt tekst" iz biblioteke.',
+        },
+      },
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'layout',
+            type: 'select',
+            defaultValue: 'grid',
+            label: 'Prikaz',
+            admin: { width: '50%' },
+            options: [
+              { label: 'Mreža', value: 'grid' },
+              { label: 'Slajder (jedna velika slika)', value: 'slider' },
+            ],
+          },
+          {
+            name: 'columns',
+            type: 'select',
+            defaultValue: '3',
+            label: 'Slika u redu',
+            admin: { width: '50%', condition: (_, s) => s?.layout !== 'slider' },
+            options: [
+              { label: '2', value: '2' },
+              { label: '3', value: '3' },
+              { label: '4', value: '4' },
+            ],
+          },
+        ],
+      },
+      // stari oblik (slika po slika, sa opisom); ostaje zbog već unetih galerija
+      {
         name: 'images',
         type: 'array',
-        required: true,
-        minRows: 1,
-        label: 'Slike',
-        labels: { singular: 'Slika', plural: 'Slike' },
+        label: 'Slike (stari unos)',
+        admin: { condition: (_, s) => Boolean(s?.images?.length) },
         fields: [
           { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Slika' },
           { name: 'caption', type: 'text', label: 'Opis' },
-        ],
-      },
-      {
-        name: 'columns',
-        type: 'select',
-        defaultValue: '3',
-        label: 'Slika u redu',
-        options: [
-          { label: '2', value: '2' },
-          { label: '3', value: '3' },
-          { label: '4', value: '4' },
         ],
       },
     ],
