@@ -10,6 +10,6 @@ export const GET = (_req: Request, { params }: Ctx) =>
   handle(async () => {
     const id = parseId((await params).id)
     if (!id || !(await isPublicLeague(id))) return errorResponse(404, 'Nije pronađeno')
-    const { league, teams } = await getSchedule(id)
-    return json({ data: { ...league, teams } }, { maxAge: 120 })
+    const { league, teams, updatedAt, stale } = await getSchedule(id)
+    return json({ data: { ...league, teams, updatedAt, stale } }, { maxAge: 120, stale })
   })

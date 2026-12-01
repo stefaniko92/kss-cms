@@ -65,16 +65,17 @@ async function previousSchedule(leagueId: number): Promise<ScheduleData | null> 
 /** Lige koje partnerski API (v1) pokriva čitaju se odatle, jer javne adrese blokiraju servere */
 export const isV1League = async (leagueId: number) => process.env.DSCORE_USE_V1 !== '0' && (await v1LeagueIds()).has(leagueId)
 
-export async function getSchedule(leagueId: number, lane: Lane = 'live'): Promise<ScheduleData> {
+export async function getSchedule(leagueId: number, lane: Lane = 'live'): Promise<ScheduleData & { updatedAt: string; stale: boolean }> {
   const v1 = !isKssLiveLeague(leagueId) && (await isV1League(leagueId))
-  const { data } = await cached<ScheduleData>({
+  const { data, stale, fetchedAt } = await cached<ScheduleData>({
     key: `schedule:${leagueId}`,
     kind: 'schedule',
     leagueId,
     ttl: TTL.schedule,
     fetcher: async () => (isKssLiveLeague(leagueId) ? fetchKssLiveSchedule(leagueId) : v1 ? normalizeV1(leagueId, await fetchV1Results(leagueId), await previousSchedule(leagueId)) : normalizeSchedule(await dscoreGet(`leagues/${leagueId}`, { lane }))),
   })
-  return data
+  // stale: izvor nije odgovorio, vraća se poslednji sačuvani raspored
+  return { ...data, updatedAt: fetchedAt, stale }
 }
 
 /** Tabela izračunata iz rasporeda (pobeda 2, poraz 1, predaja 0) — rezerva kad DScore tabela nije dostupna. */
