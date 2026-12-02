@@ -28,8 +28,8 @@ export const editorBlocks: Block[] = [
         hasMany: true,
         label: 'Fotografije',
         admin: {
-          description:
-            'Prevucite više fotografija odjednom ili ih izaberite iz biblioteke. Redosled menjate prevlačenjem. Opis ispod slike je njen „Alt tekst" iz biblioteke.',
+          components: { Field: '/admin/components/GalleryField#GalleryField' },
+          description: 'Opis ispod slike je njen „Alt tekst" iz biblioteke.',
         },
       },
       {
