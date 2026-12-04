@@ -36,7 +36,7 @@ const tenantCollections: Record<string, AccessGroup> = {
   categories: 'content',
   tags: 'content',
   galleries: 'content',
-  media: 'content',
+  media: 'media',
   pages: 'site',
   sponsors: 'site',
   banners: 'site',
@@ -47,7 +47,7 @@ const tenantCollections: Record<string, AccessGroup> = {
   'national-teams': 'teams',
   people: 'teams',
   'team-seasons': 'teams',
-  'organ-members': 'teams',
+  'organ-members': 'federation',
   competitions: 'competitions',
   seasons: 'competitions',
   'competition-phases': 'competitions',
@@ -57,8 +57,11 @@ const tenantCollections: Record<string, AccessGroup> = {
 function withMenuVisibility(collections: CollectionConfig[]): CollectionConfig[] {
   return collections.map((c) => {
     const hidden =
-      c.slug === 'users' ? hiddenUnlessSuperAdmin : c.slug === 'tenants' ? hiddenUnlessCanWrite('adminOnly') : tenantCollections[c.slug] ? hiddenUnlessCanWrite(tenantCollections[c.slug]) : undefined
-    return hidden && c.admin?.hidden === undefined ? { ...c, admin: { ...c.admin, hidden } } : c
+      // Galerije: stari model (galerija je sada blok u tekstu vesti); ostaje samo super administratoru
+      c.slug === 'users' || c.slug === 'galleries' ? hiddenUnlessSuperAdmin : c.slug === 'tenants' ? hiddenUnlessCanWrite('adminOnly') : tenantCollections[c.slug] ? hiddenUnlessCanWrite(tenantCollections[c.slug]) : undefined
+    // „API" dugme (tehnički prikaz) urednicima ne treba
+    const admin = { ...c.admin, hideAPIURL: true }
+    return { ...c, admin: hidden && c.admin?.hidden === undefined ? { ...admin, hidden } : admin }
   })
 }
 
@@ -77,6 +80,7 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    dateFormat: 'dd.MM.yyyy. HH:mm',
     theme: 'light', // tema je brendirana samo u svetlom izgledu
     meta: { titleSuffix: ' – KSS CMS', icons: [{ rel: 'icon', url: '/brand/kss-logo.png' }] },
     components: {
@@ -91,6 +95,8 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { 'rs-latin': rsLatin },
     fallbackLanguage: 'rs-latin',
+    // ispravke prevoda: „Kreiranje novog Dokument" → „Novo: Dokument", „1-10 Od 17" → „1-10 od 17", „Dodaj Stavka" → „Dodaj: Stavka", „<Nema Grupa>" → „–"
+    translations: { 'rs-latin': { general: { creatingNewLabel: 'Novo: {{label}}', of: 'od', noLabel: '–' }, fields: { addLabel: 'Dodaj: {{label}}' } } },
   },
   collections: withQuickFilters(withMenuVisibility([
     // redosled = redosled grupa u meniju: Sadržaj, Reprezentacije, Takmičenja, Sistem

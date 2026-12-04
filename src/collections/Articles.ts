@@ -53,7 +53,8 @@ export const Articles: CollectionConfig = {
       label: 'Tekst',
       admin: { description: 'Traka sa alatima je gore. Kucaj „/“ za slike, tabele, video, galeriju, citat, dugme i druge blokove.' },
     },
-    { name: 'gallery', type: 'relationship', relationTo: 'galleries', label: 'Galerija' },
+    // stari model galerije; nova galerija je blok u tekstu
+    { name: 'gallery', type: 'relationship', relationTo: 'galleries', label: 'Galerija', admin: { hidden: true } },
     { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true, label: 'Kategorije' },
     { name: 'tags', type: 'relationship', relationTo: 'tags', hasMany: true, label: 'Oznake' },
     {

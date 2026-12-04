@@ -27,7 +27,7 @@ type Col = (typeof COLLECTIONS)[number]
 
 const CONTENT: Col[] = ['articles', 'categories', 'tags', 'media', 'events']
 const SITE: Col[] = ['pages', 'navigation', 'sponsors', 'banners']
-const TEAMS: Col[] = ['national-teams', 'people', 'team-seasons', 'organ-members']
+const TEAMS: Col[] = ['national-teams', 'people', 'team-seasons']
 const COMPETITIONS: Col[] = ['competitions', 'seasons', 'competition-phases']
 
 type Role = {
@@ -40,7 +40,7 @@ type Role = {
   /** kolekcije u koje sme da piše (očekivano, iz src/access/roles.ts) */
   write: Col[]
   /** glavni posao uloge: stranica koju snimamo */
-  main: { path: string; title: string }
+  main: { path: string; title: string; clip?: number }
   /** nešto što ne sme: stranica koju snimamo */
   forbidden?: { path: string; title: string }
 }
@@ -58,7 +58,7 @@ const ROLES: Role[] = [
     label: 'Administrator sajta (kss)',
     site: 'kss',
     role: 'admin',
-    write: [...CONTENT, ...SITE, 'documents', ...TEAMS, ...COMPETITIONS, 'clubs', 'redirects', 'tenants'],
+    write: [...CONTENT, ...SITE, 'documents', ...TEAMS, 'organ-members', ...COMPETITIONS, 'clubs', 'redirects', 'tenants'],
     main: { path: '/admin/collections/navigation', title: 'Meni sajta' },
     forbidden: { path: '/admin/collections/users', title: 'Korisnici' },
   },
@@ -76,12 +76,21 @@ const ROLES: Role[] = [
     label: 'Urednik reprezentacija (kss)',
     site: 'kss',
     role: 'teams-editor',
-    write: [...TEAMS],
+    write: [...TEAMS, 'media'],
     main: { path: '/admin/collections/national-teams', title: 'Reprezentacije' },
+    forbidden: { path: '/admin/collections/organ-members', title: 'Organi saveza' },
+  },
+  {
+    key: '5-urednik-saveza',
+    label: 'Urednik saveza (kss)',
+    site: 'kss',
+    role: 'federation-editor',
+    write: ['organ-members', 'media'],
+    main: { path: '/admin/collections/organ-members', title: 'Organi saveza' },
     forbidden: { path: '/admin/collections/articles/create', title: 'Nova vest' },
   },
   {
-    key: '5-urednik-takmicenja',
+    key: '6-urednik-takmicenja',
     label: 'Urednik takmičenja (lige)',
     site: 'lige',
     role: 'competitions-editor',
@@ -90,16 +99,16 @@ const ROLES: Role[] = [
     forbidden: { path: '/admin/collections/navigation', title: 'Meni sajta' },
   },
   {
-    key: '6-urednik-dokumenata',
+    key: '7-urednik-dokumenata',
     label: 'Urednik dokumenata (kss)',
     site: 'kss',
     role: 'documents-editor',
-    write: ['documents'],
-    main: { path: '/admin/collections/documents/create', title: 'Novi dokument' },
-    forbidden: { path: '/admin/collections/media/create', title: 'Otpremanje fajla (PDF)' },
+    write: ['documents', 'media'],
+    main: { path: '/admin/collections/documents/create', title: 'Novi dokument (PDF se može otpremiti)', clip: 780 },
+    forbidden: { path: '/admin/collections/articles/create', title: 'Nova vest' },
   },
   {
-    key: '7-klub-admin',
+    key: '8-klub-admin',
     label: 'Klub – administrator (kss)',
     site: 'kss',
     role: 'club-admin',
@@ -108,7 +117,7 @@ const ROLES: Role[] = [
     forbidden: { path: '/admin/collections/documents/create', title: 'Novi dokument' },
   },
   {
-    key: '8-klub-urednik',
+    key: '9-klub-urednik',
     label: 'Klub – urednik (kss)',
     site: 'kss',
     role: 'club-editor',
@@ -179,9 +188,12 @@ const openNav = async (page: Page) => {
   return (await page.locator('aside.nav a.nav__link').allInnerTexts()).map((s) => s.trim()).filter(Boolean)
 }
 
-const shot = async (page: Page, res: Result, name: string, title: string) => {
+const shot = async (page: Page, res: Result, name: string, title: string, clipHeight?: number) => {
   const file = `${res.key}-${name}.png`
-  await page.screenshot({ path: join(OUT, file) })
+  // oznaka Next.js dev režima ne pripada snimcima
+  await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' })
+  const { width } = page.viewportSize()!
+  await page.screenshot({ path: join(OUT, file), ...(clipHeight ? { clip: { x: 0, y: 0, width, height: clipHeight } } : {}) })
   res.screenshots.push({ file, title })
 }
 
@@ -209,22 +221,35 @@ for (const r of ROLES) {
       expect(res.ownSiteArticle).toBe(r.write.includes('articles') ? 400 : 403)
     }
 
+    // podešavanja sajta: naziv sme, slug i domen samo super administrator (polja se tiho zanemaruju)
+    if (r.site && r.write.includes('tenants')) {
+      const id = tenants[r.site]
+      const before = (await (await page.request.get(`${BASE}/api/tenants/${id}`)).json()) as { name: string; slug: string; domain?: string }
+      await page.request.patch(`${BASE}/api/tenants/${id}`, { data: { name: before.name, slug: `${before.slug}-promena`, domain: 'pogresan.example' } })
+      const after = (await (await page.request.get(`${BASE}/api/tenants/${id}`)).json()) as { slug: string; domain?: string }
+      expect(after.slug, 'slug sajta sme da menja samo super administrator').toBe(before.slug)
+      expect(after.domain ?? null).toBe(before.domain ?? null)
+    }
+
     // ekrani: početna sa menijem, glavni posao, nešto zabranjeno
+    // super administrator ima najduži meni: viši ekran da ceo stane
+    if (r.superAdmin) await page.setViewportSize({ width: 1440, height: 1450 })
     await page.goto(`${BASE}/admin`)
     await page.waitForLoadState('networkidle')
     res.menu = await openNav(page)
     await shot(page, res, '1-pocetna', 'Početna i meni')
+    if (r.superAdmin) await page.setViewportSize({ width: 1440, height: 1200 })
 
     await page.goto(`${BASE}${r.main.path}`)
     await page.waitForLoadState('networkidle')
     await page.waitForTimeout(500)
-    await shot(page, res, '2-posao', r.main.title)
+    await shot(page, res, '2-posao', r.main.title, r.main.clip ?? 640)
 
     if (r.forbidden) {
       await page.goto(`${BASE}${r.forbidden.path}`)
       await page.waitForLoadState('networkidle')
       await page.waitForTimeout(500)
-      await shot(page, res, '3-zabranjeno', `Pokušaj: ${r.forbidden.title}`)
+      await shot(page, res, '3-zabranjeno', `Pokušaj: ${r.forbidden.title}`, 300)
     }
 
     results.push(res)

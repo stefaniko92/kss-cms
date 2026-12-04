@@ -24,7 +24,7 @@
       "Organi saveza",
       "Korisnici",
       "Sajtovi",
-      "Redirekti",
+      "Redirekcije",
       "Izgled admina"
     ],
     "write": {
@@ -71,7 +71,6 @@
       "Članci",
       "Kategorije",
       "Oznake",
-      "Galerije",
       "Stranice",
       "Dokumenta",
       "Mediji",
@@ -88,7 +87,7 @@
       "Selekcije (sezone)",
       "Organi saveza",
       "Sajtovi",
-      "Redirekti"
+      "Redirekcije"
     ],
     "write": {
       "articles": "CUD",
@@ -138,10 +137,8 @@
       "Članci",
       "Kategorije",
       "Oznake",
-      "Galerije",
       "Mediji",
-      "Događaji",
-      "Klubovi"
+      "Događaji"
     ],
     "write": {
       "articles": "CUD",
@@ -188,17 +185,16 @@
     "key": "4-urednik-reprezentacija",
     "label": "Urednik reprezentacija (kss)",
     "menu": [
-      "Klubovi",
+      "Mediji",
       "Reprezentacije",
       "Osobe (igrači i treneri)",
-      "Selekcije (sezone)",
-      "Organi saveza"
+      "Selekcije (sezone)"
     ],
     "write": {
       "articles": "---",
       "categories": "---",
       "tags": "---",
-      "media": "---",
+      "media": "CUD",
       "events": "---",
       "pages": "---",
       "navigation": "---",
@@ -208,7 +204,7 @@
       "national-teams": "CUD",
       "people": "CUD",
       "team-seasons": "CUD",
-      "organ-members": "CUD",
+      "organ-members": "---",
       "competitions": "---",
       "seasons": "---",
       "competition-phases": "---",
@@ -231,18 +227,65 @@
       },
       {
         "file": "4-urednik-reprezentacija-3-zabranjeno.png",
+        "title": "Pokušaj: Organi saveza"
+      }
+    ]
+  },
+  {
+    "key": "5-urednik-saveza",
+    "label": "Urednik saveza (kss)",
+    "menu": [
+      "Mediji",
+      "Organi saveza"
+    ],
+    "write": {
+      "articles": "---",
+      "categories": "---",
+      "tags": "---",
+      "media": "CUD",
+      "events": "---",
+      "pages": "---",
+      "navigation": "---",
+      "sponsors": "---",
+      "banners": "---",
+      "documents": "---",
+      "national-teams": "---",
+      "people": "---",
+      "team-seasons": "---",
+      "organ-members": "CUD",
+      "competitions": "---",
+      "seasons": "---",
+      "competition-phases": "---",
+      "clubs": "---",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "---"
+    },
+    "ownSiteArticle": 403,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "5-urednik-saveza-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "5-urednik-saveza-2-posao.png",
+        "title": "Organi saveza"
+      },
+      {
+        "file": "5-urednik-saveza-3-zabranjeno.png",
         "title": "Pokušaj: Nova vest"
       }
     ]
   },
   {
-    "key": "5-urednik-takmicenja",
+    "key": "6-urednik-takmicenja",
     "label": "Urednik takmičenja (lige)",
     "menu": [
       "Članci",
       "Kategorije",
       "Oznake",
-      "Galerije",
       "Dokumenta",
       "Mediji",
       "Događaji",
@@ -279,31 +322,31 @@
     "mismatches": [],
     "screenshots": [
       {
-        "file": "5-urednik-takmicenja-1-pocetna.png",
+        "file": "6-urednik-takmicenja-1-pocetna.png",
         "title": "Početna i meni"
       },
       {
-        "file": "5-urednik-takmicenja-2-posao.png",
+        "file": "6-urednik-takmicenja-2-posao.png",
         "title": "Takmičenja"
       },
       {
-        "file": "5-urednik-takmicenja-3-zabranjeno.png",
+        "file": "6-urednik-takmicenja-3-zabranjeno.png",
         "title": "Pokušaj: Meni sajta"
       }
     ]
   },
   {
-    "key": "6-urednik-dokumenata",
+    "key": "7-urednik-dokumenata",
     "label": "Urednik dokumenata (kss)",
     "menu": [
       "Dokumenta",
-      "Klubovi"
+      "Mediji"
     ],
     "write": {
       "articles": "---",
       "categories": "---",
       "tags": "---",
-      "media": "---",
+      "media": "CUD",
       "events": "---",
       "pages": "---",
       "navigation": "---",
@@ -327,34 +370,32 @@
     "mismatches": [],
     "screenshots": [
       {
-        "file": "6-urednik-dokumenata-1-pocetna.png",
+        "file": "7-urednik-dokumenata-1-pocetna.png",
         "title": "Početna i meni"
       },
       {
-        "file": "6-urednik-dokumenata-2-posao.png",
-        "title": "Novi dokument"
+        "file": "7-urednik-dokumenata-2-posao.png",
+        "title": "Novi dokument (PDF se može otpremiti)"
       },
       {
-        "file": "6-urednik-dokumenata-3-zabranjeno.png",
-        "title": "Pokušaj: Otpremanje fajla (PDF)"
+        "file": "7-urednik-dokumenata-3-zabranjeno.png",
+        "title": "Pokušaj: Nova vest"
       }
     ]
   },
   {
-    "key": "7-klub-admin",
+    "key": "8-klub-admin",
     "label": "Klub – administrator (kss)",
     "menu": [
       "Članci",
       "Kategorije",
       "Oznake",
-      "Galerije",
       "Stranice",
       "Mediji",
       "Baneri",
       "Meni",
       "Događaji",
-      "Sponzori",
-      "Klubovi"
+      "Sponzori"
     ],
     "write": {
       "articles": "CUD",
@@ -384,30 +425,28 @@
     "mismatches": [],
     "screenshots": [
       {
-        "file": "7-klub-admin-1-pocetna.png",
+        "file": "8-klub-admin-1-pocetna.png",
         "title": "Početna i meni"
       },
       {
-        "file": "7-klub-admin-2-posao.png",
+        "file": "8-klub-admin-2-posao.png",
         "title": "Sponzori"
       },
       {
-        "file": "7-klub-admin-3-zabranjeno.png",
+        "file": "8-klub-admin-3-zabranjeno.png",
         "title": "Pokušaj: Novi dokument"
       }
     ]
   },
   {
-    "key": "8-klub-urednik",
+    "key": "9-klub-urednik",
     "label": "Klub – urednik (kss)",
     "menu": [
       "Članci",
       "Kategorije",
       "Oznake",
-      "Galerije",
       "Mediji",
-      "Događaji",
-      "Klubovi"
+      "Događaji"
     ],
     "write": {
       "articles": "CUD",
@@ -437,15 +476,15 @@
     "mismatches": [],
     "screenshots": [
       {
-        "file": "8-klub-urednik-1-pocetna.png",
+        "file": "9-klub-urednik-1-pocetna.png",
         "title": "Početna i meni"
       },
       {
-        "file": "8-klub-urednik-2-posao.png",
+        "file": "9-klub-urednik-2-posao.png",
         "title": "Nova vest"
       },
       {
-        "file": "8-klub-urednik-3-zabranjeno.png",
+        "file": "9-klub-urednik-3-zabranjeno.png",
         "title": "Pokušaj: Nova stranica"
       }
     ]

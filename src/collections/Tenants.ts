@@ -28,6 +28,8 @@ export const Tenants: CollectionConfig = {
       unique: true,
       index: true,
       label: 'Slug',
+      // promena sluga, tipa, domena ili prefiksa može da obori sajt: samo super administrator
+      access: { update: ({ req: { user } }) => isSuperAdmin(user) },
       admin: { description: 'npr. kss, lige, kk-partizan' },
     },
     {
@@ -36,6 +38,7 @@ export const Tenants: CollectionConfig = {
       required: true,
       defaultValue: 'federation',
       label: 'Tip',
+      access: { update: ({ req: { user } }) => isSuperAdmin(user) },
       options: [
         { label: 'Savez (kss.rs, lige.kss.rs)', value: 'federation' },
         { label: 'Klub', value: 'club' },
@@ -47,6 +50,7 @@ export const Tenants: CollectionConfig = {
       unique: true,
       index: true,
       label: 'Domen',
+      access: { update: ({ req: { user } }) => isSuperAdmin(user) },
       admin: { description: 'npr. kss.rs ili lige.kss.rs. Prazno za sajtove koji se adresiraju putanjom.' },
     },
     {
@@ -55,6 +59,7 @@ export const Tenants: CollectionConfig = {
       unique: true,
       index: true,
       label: 'Prefiks putanje',
+      access: { update: ({ req: { user } }) => isSuperAdmin(user) },
       admin: { description: 'npr. klubovi/kk-partizan. Koristi se kada sajt nema svoj domen.' },
     },
     {

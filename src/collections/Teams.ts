@@ -164,9 +164,9 @@ export const TeamSeasons: CollectionConfig = {
 export const OrganMembers: CollectionConfig = {
   slug: 'organ-members',
   labels: { singular: 'Član organa', plural: 'Organi saveza' },
-  admin: { group: 'Reprezentacije', useAsTitle: 'role', defaultColumns: ['person', 'organ', 'group', 'role', 'order'] },
+  admin: { group: 'Savez', useAsTitle: 'role', defaultColumns: ['person', 'organ', 'group', 'role', 'order'] },
   access: { read: () => true },
-  hooks: { beforeValidate: [enforceTenantRole('teams')] },
+  hooks: { beforeValidate: [enforceTenantRole('federation')] },
   defaultSort: 'order',
   fields: [
     {

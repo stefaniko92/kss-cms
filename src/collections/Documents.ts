@@ -61,6 +61,7 @@ export const Documents: CollectionConfig = {
       name: 'attachments',
       type: 'array',
       label: 'Dodatni prilozi',
+      labels: { singular: 'Prilog', plural: 'Prilozi' },
       fields: [
         { name: 'label', type: 'text', label: 'Naziv' },
         { name: 'file', type: 'upload', relationTo: 'media', required: true, label: 'Fajl' },

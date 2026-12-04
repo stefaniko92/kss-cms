@@ -10,6 +10,7 @@ export const TENANT_ROLES = [
   { label: 'Administrator sajta', value: 'admin' },
   { label: 'Urednik vesti', value: 'news-editor' },
   { label: 'Urednik reprezentacija', value: 'teams-editor' },
+  { label: 'Urednik saveza (organi saveza)', value: 'federation-editor' },
   { label: 'Urednik takmičenja', value: 'competitions-editor' },
   { label: 'Urednik dokumenata / odluka', value: 'documents-editor' },
   { label: 'Klub – administrator', value: 'club-admin' },
@@ -21,7 +22,10 @@ export type TenantRole = (typeof TENANT_ROLES)[number]['value']
 /** Grupe sadržaja i uloge kojima je dozvoljeno pisanje. Čitanje imaju svi članovi tenant-a. */
 export const WRITE_ROLES = {
   content: ['admin', 'news-editor', 'competitions-editor', 'club-admin', 'club-editor'],
+  // slike i PDF-ovi: otpremaju svi urednici (dokumenta, fotografije igrača i funkcionera)
+  media: ['admin', 'news-editor', 'competitions-editor', 'club-admin', 'club-editor', 'teams-editor', 'documents-editor', 'federation-editor'],
   teams: ['admin', 'teams-editor'],
+  federation: ['admin', 'federation-editor'],
   competitions: ['admin', 'competitions-editor'],
   documents: ['admin', 'documents-editor', 'competitions-editor'],
   site: ['admin', 'club-admin'],

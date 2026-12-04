@@ -9,7 +9,7 @@ export const Media: CollectionConfig = {
   access: {
     read: () => true,
   },
-  hooks: { beforeValidate: [enforceTenantRole('content')] },
+  hooks: { beforeValidate: [enforceTenantRole('media')] },
   admin: { group: 'Sadržaj', useAsTitle: 'filename', defaultColumns: ['filename', 'alt', 'credit'] },
   fields: [
     { name: 'alt', type: 'text', label: 'Alt tekst' },

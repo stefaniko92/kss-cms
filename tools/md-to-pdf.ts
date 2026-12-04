@@ -25,7 +25,11 @@ const html: string[] = []
 let i = 0
 while (i < lines.length) {
   const line = lines[i]
-  if (line.startsWith('```')) {
+  if (line.trim() === '<!-- pagebreak -->') {
+    // nova strana u PDF-u (na GitHub-u se ne vidi)
+    html.push('<div style="break-before: page"></div>')
+    i++
+  } else if (line.startsWith('```')) {
     const code: string[] = []
     for (i++; i < lines.length && !lines[i].startsWith('```'); i++) code.push(lines[i])
     html.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`)
@@ -78,7 +82,7 @@ const page = `<!doctype html><html lang="sr"><head><meta charset="utf-8">
   pre { background: #f1f2f4; padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; }
   pre code { background: none; padding: 0; }
   figure { margin: 10px 0 16px; break-inside: avoid; }
-  figure img { display: block; max-width: 100%; max-height: 108mm; margin: 0 auto; border: 1px solid #d0d5dd; border-radius: 4px; }
+  figure img { display: block; max-width: 100%; max-height: 80mm; margin: 0 auto; border: 1px solid #d0d5dd; border-radius: 4px; }
   figcaption { text-align: center; }
   h3 + p { break-after: avoid; }
   figcaption { font-size: 8.5pt; color: #667085; margin-top: 3px; }

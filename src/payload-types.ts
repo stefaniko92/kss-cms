@@ -836,6 +836,9 @@ export interface Sponsor {
    * npr. „Zvanična banka KSS“; prikazuje se uz logo
    */
   role?: string | null;
+  /**
+   * Manji broj ide pre; važi unutar istog nivoa
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -996,6 +999,7 @@ export interface User {
           | 'admin'
           | 'news-editor'
           | 'teams-editor'
+          | 'federation-editor'
           | 'competitions-editor'
           | 'documents-editor'
           | 'club-admin'

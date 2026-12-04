@@ -9,7 +9,8 @@ export const Sponsors: CollectionConfig = {
   admin: { group: 'Sadržaj', useAsTitle: 'name', defaultColumns: ['name', 'tier', 'order'] },
   access: { read: () => true },
   hooks: { beforeValidate: [enforceTenantRole('site')] },
-  defaultSort: 'order',
+  // redosled važi unutar nivoa, pa i lista ide po nivou (redom kao u izboru) pa po redosledu
+  defaultSort: ['tier', 'order'],
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Naziv' },
     { name: 'logo', type: 'upload', relationTo: 'media', required: true, label: 'Logo' },
@@ -28,7 +29,7 @@ export const Sponsors: CollectionConfig = {
       ],
     },
     { name: 'role', type: 'text', label: 'Uloga', admin: { description: 'npr. „Zvanična banka KSS“; prikazuje se uz logo' } },
-    { name: 'order', type: 'number', defaultValue: 100, label: 'Redosled' },
+    { name: 'order', type: 'number', defaultValue: 100, label: 'Redosled', admin: { description: 'Manji broj ide pre; važi unutar istog nivoa' } },
   ],
 }
 
@@ -65,7 +66,7 @@ export const Banners: CollectionConfig = {
 /** Mapa starih URL-ova na nove (SEO). Uvozi se iz legacyUrl pri migraciji. */
 export const Redirects: CollectionConfig = {
   slug: 'redirects',
-  labels: { singular: 'Redirekt', plural: 'Redirekti' },
+  labels: { singular: 'Redirekcija', plural: 'Redirekcije' },
   admin: { group: 'Sistem', useAsTitle: 'from', defaultColumns: ['from', 'to', 'permanent'] },
   access: { read: () => true },
   hooks: { beforeValidate: [enforceTenantRole('adminOnly')] },

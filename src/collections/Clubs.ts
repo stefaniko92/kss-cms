@@ -13,7 +13,13 @@ const canEdit = ({ req: { user } }: { req: { user?: unknown } }) =>
 export const Clubs: CollectionConfig = {
   slug: 'clubs',
   labels: { singular: 'Klub', plural: 'Klubovi' },
-  admin: { group: 'Takmičenja', useAsTitle: 'name', defaultColumns: ['name', 'city', 'logo', 'dscoreClubId'], listSearchableFields: ['name', 'slug'] },
+  admin: {
+    group: 'Takmičenja',
+    // u meniju samo onima koji mogu da menjaju (ostali čitaju klubove kroz rezultate)
+    hidden: ({ user }) => !canEdit({ req: { user } }),
+    useAsTitle: 'name', defaultColumns: ['name', 'city', 'logo', 'dscoreClubId'],
+    listSearchableFields: ['name', 'slug'],
+  },
   access: { read: () => true, create: canEdit, update: canEdit, delete: ({ req: { user } }) => isSuperAdmin(user as never) },
   defaultSort: 'name',
   fields: [
