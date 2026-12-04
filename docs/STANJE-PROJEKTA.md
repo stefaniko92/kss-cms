@@ -26,6 +26,7 @@ Ovde je samo ono što je specifično za CMS.
 | `seed:navigation` | dosadašnji meni u kolekciju Meni | server, posle migracije `meni` |
 | `export:clubs` | klubovi i logotipi iz keša DScore rasporeda → `data/clubs.json`, `data/club-logos/` | **samo lokalno** (server ne vidi javni DScore) |
 | `latin:organs` | organi saveza (funkcije, grupe, imena, biografije) u latinicu | server (jednom) |
+| `demo:users` | test nalozi za svaku ulogu (`test.<uloga>@kss.rs`), lozinka iz `DEMO_PASSWORD`; `DEMO_REMOVE=1` ih briše | server (za probu uloga) |
 | `seed:clubs` | upis klubova i logotipa iz `data/` | server, posle migracije `klubovi` |
 | `sync:sports` | ručno punjenje sportskog keša / statistike | oprezno (DScore limiti) |
 | `verify:access` | provera pravila pristupa po ulogama | lokalno |
