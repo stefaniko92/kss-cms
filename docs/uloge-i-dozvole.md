@@ -173,13 +173,13 @@ Meni: Članci, Kategorije, Oznake, Mediji, Događaji.
 | 13 | „Članci bez naslovne slike: 11.998" (stare uvezene vesti) | „Nove vesti bez naslovne slike": samo poslednjih 6 meseci |
 | 14 | „Poslednje izmene" ćirilicom | Prikaz latinicom |
 | 15 | Zabranjena stranica: „Ništa nije pronađeno" | „Stranica nije dostupna" + „obratite se administratoru sajta" |
+| 16 | Organi saveza: imena i funkcije ćirilicom (uvezeno sa starog sajta) | Prebačeno u latinicu (`npm run latin:organs`); ćirilično ime ostaje u „Drugi oblici imena"; uvoz sa starog sajta ubuduće upisuje latinicom |
 
 ### Ostaje
 
-| # | Nalaz | Predlog |
+| # | Nalaz | Predlog / odluka |
 |---|---|---|
-| 16 | **Klub uloge nisu vezane za klub.** Klub – administrator na sajtu `kss` menja vesti, stranice, meni i sponzore sajta saveza. | Ne dodeljivati klub uloge na sajtovima `kss` i `lige`; kada se prave sajtovi klubova, svaki klub dobija svoj sajt. |
-| 17 | Organi saveza: imena i funkcije su ćirilicom (uvezeno sa starog sajta). | Po želji prevesti u latinicu pri uvozu ili prikazu. |
-| 18 | Mediji: urednik sme da obriše i sliku koju je otpremio neko drugi (na svom sajtu). | Po potrebi: brisanje medija samo administratoru. |
+| 17 | **Klub uloge nisu vezane za klub.** Klub – administrator na sajtu `kss` menja vesti, stranice, meni i sponzore sajta saveza. | Ne dodeljivati klub uloge na sajtovima `kss` i `lige`; kada se prave sajtovi klubova, svaki klub dobija svoj sajt. |
+| 18 | Mediji: urednik sme da obriše i sliku koju je otpremio neko drugi (na svom sajtu). | **Odluka: ostaje tako** (urednici sami održavaju biblioteku slika). |
 
 Nijedna uloga ne može da upisuje na tuđi sajt.

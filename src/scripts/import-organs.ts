@@ -4,6 +4,7 @@
  *
  * npm run import:organs -- dry      # samo ispiši šta je pročitano
  */
+import { toLatin } from '../admin/latin'
 import config from '@payload-config'
 import { JSDOM } from 'jsdom'
 import { getPayload } from 'payload'
@@ -123,7 +124,7 @@ for (const [i, r] of rows.entries()) {
   let id = cache.get(slug)
   if (!id) {
     const found = (await payload.find({ collection: 'people', where: { and: [{ tenant: { equals: tenant.id } }, { slug: { equals: slug } }] }, limit: 1, depth: 0 })).docs[0]
-    id = found?.id ?? (await payload.create({ collection: 'people', data: { fullName: r.name, slug, tenant: tenant.id } })).id
+    id = found?.id ?? (await payload.create({ collection: 'people', data: { fullName: toLatin(r.name), slug, legacyNames: toLatin(r.name) === r.name ? [] : [{ name: r.name }], tenant: tenant.id } })).id
     if (!found) created++
     cache.set(slug, id)
     const url = photos.get(slug)
@@ -134,7 +135,7 @@ for (const [i, r] of rows.entries()) {
   }
   await payload.create({
     collection: 'organ-members',
-    data: { organ: r.organ as never, person: id, role: r.role, group: r.group, order: i, tenant: tenant.id },
+    data: { organ: r.organ as never, person: id, role: toLatin(r.role), group: r.group ? toLatin(r.group) : undefined, order: i, tenant: tenant.id },
   })
 }
 console.log({ members: rows.length, newPeople: created, photos: photos.size, ...ctx.stats })
