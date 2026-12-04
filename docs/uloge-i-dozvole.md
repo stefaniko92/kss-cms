@@ -1,6 +1,6 @@
 # Uloge i dozvole u CMS-u: slučajevi korišćenja i rezultati provere
 
-Provereno: 4. decembar 2026, lokalno, automatskim testom `tests/e2e/uloge.e2e.spec.ts` (Playwright + Google Chrome).
+Provereno: 5. decembar 2026, lokalno, automatskim testom `tests/e2e/uloge.e2e.spec.ts` (Playwright + Google Chrome).
 Pravila su u kodu: `src/access/roles.ts` (uloge i grupe) i `src/payload.config.ts` (koja kolekcija pripada kojoj grupi).
 
 Test za svaku ulogu napravi privremenog korisnika, proveri dozvole, pokuša upis vesti na svoj i na tuđi sajt, proveri da podešavanja sajta (slug, domen) ne mogu da se promene, snimi ekrane i na kraju obriše korisnika. Ponovno pokretanje (uz pokrenut lokalni CMS):
@@ -19,6 +19,7 @@ Snimci se prepisuju u `docs/uloge/`, a sirovi rezultati u `docs/uloge/rezultati.
 - **Uloge po sajtu** (`kss` = kss.rs, `lige` = lige.kss.rs): korisnik može imati različite uloge na različitim sajtovima. Upis je dozvoljen samo na sajtu gde korisnik ima ulogu; upis na tuđi sajt vraća grešku 403.
 - **Čitanje** u adminu imaju svi članovi sajta; javni sajt čita objavljen sadržaj bez prijave.
 - **Meni admina** svakome prikazuje samo kolekcije u koje može da piše.
+- **Kontrolna tabla** (početna) svakome prikazuje brojke, poslednje izmene i stavke „za doradu" samo za ono što uređuje.
 
 ## 2. Slučajevi korišćenja (šta svaka uloga treba da radi)
 
@@ -67,7 +68,7 @@ Svih 9 uloga se ponaša onako kako je opisano u slučajevima korišćenja.
 
 ## 4. Ekrani po ulogama
 
-Za svaku ulogu: (1) početna sa menijem levo, (2) glavni posao, (3) pokušaj nečeg što ne sme (prikazan je samo vrh stranice). Kad uloga nema pristup, admin prikazuje „Ništa nije pronađeno".
+Za svaku ulogu: (1) početna sa menijem levo, (2) glavni posao, (3) pokušaj nečeg što ne sme (prikazan je samo vrh stranice). Kad uloga nema pristup, admin prikazuje „Stranica nije dostupna" sa uputstvom da se obrati administratoru sajta.
 
 <!-- pagebreak -->
 
@@ -153,7 +154,7 @@ Meni: Članci, Kategorije, Oznake, Mediji, Događaji.
 
 ## 5. Nalazi i stanje
 
-### Rešeno (4. decembar 2026)
+### Rešeno (4. i 5. decembar 2026)
 
 | # | Nalaz | Rešenje |
 |---|---|---|
@@ -168,16 +169,16 @@ Meni: Članci, Kategorije, Oznake, Mediji, Događaji.
 | 9 | Datum „decembar 1, 2026, 4:42 PM" | „01.12.2026. 16:42" |
 | 10 | „Redirekti" | „Redirekcije" |
 | 11 | Lista sponzora u adminu mešala nivoe (isti redosled 0, 10… u više nivoa) | Lista ide po nivou, pa po redosledu (isto kao na sajtu) |
+| 12 | Kontrolna tabla je bila ista za sve uloge | Tabla po ulozi: brojke, rečenica ispod pozdrava, dugmad, „Poslednje izmene" i „Za doradu" samo za ono što korisnik uređuje; grafikoni samo za one koji pišu vesti; rezultati utakmica samo za urednike takmičenja |
+| 13 | „Članci bez naslovne slike: 11.998" (stare uvezene vesti) | „Nove vesti bez naslovne slike": samo poslednjih 6 meseci |
+| 14 | „Poslednje izmene" ćirilicom | Prikaz latinicom |
+| 15 | Zabranjena stranica: „Ništa nije pronađeno" | „Stranica nije dostupna" + „obratite se administratoru sajta" |
 
 ### Ostaje
 
 | # | Nalaz | Predlog |
 |---|---|---|
-| 12 | **Klub uloge nisu vezane za klub.** Klub – administrator na sajtu `kss` menja vesti, stranice, meni i sponzore sajta saveza. | Ne dodeljivati klub uloge na sajtovima `kss` i `lige`; kada se prave sajtovi klubova, svaki klub dobija svoj sajt. |
-| 13 | **Kontrolna tabla je ista za sve uloge**: urednik dokumenata i urednici reprezentacija i saveza vide brojke o vestima, grafikon objava i „Članci bez naslovne slike". | Tabla po ulozi (sledeći korak). |
-| 14 | „Članci bez naslovne slike: 11.998" su uglavnom stare uvezene vesti. | Brojati samo vesti iz poslednjih 6 meseci. |
-| 15 | „Poslednje izmene" prikazuju ćirilicu (izvorni tekst), a sajt je na latinici. | Prikazivati latinicom. |
-| 16 | Zabranjena stranica prikazuje „Ništa nije pronađeno". | Poruka „Nemate dozvolu za ovu stranicu". |
+| 16 | **Klub uloge nisu vezane za klub.** Klub – administrator na sajtu `kss` menja vesti, stranice, meni i sponzore sajta saveza. | Ne dodeljivati klub uloge na sajtovima `kss` i `lige`; kada se prave sajtovi klubova, svaki klub dobija svoj sajt. |
 | 17 | Organi saveza: imena i funkcije su ćirilicom (uvezeno sa starog sajta). | Po želji prevesti u latinicu pri uvozu ili prikazu. |
 | 18 | Mediji: urednik sme da obriše i sliku koju je otpremio neko drugi (na svom sajtu). | Po potrebi: brisanje medija samo administratoru. |
 

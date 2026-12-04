@@ -11,6 +11,9 @@ const ACTIONS = [
   { label: 'Novi dokument', collection: 'documents' },
   { label: 'Nova stranica', collection: 'pages' },
   { label: 'Nova selekcija', collection: 'team-seasons' },
+  { label: 'Nova osoba', collection: 'people' },
+  { label: 'Novi član organa', collection: 'organ-members' },
+  { label: 'Novo takmičenje', collection: 'competitions' },
 ]
 
 const ICON: Record<string, string> = {
@@ -21,6 +24,8 @@ const ICON: Record<string, string> = {
   alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
   ball: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22M12 2C9 5 7.5 8.5 7.5 12S9 19 12 22',
   plus: 'M12 5v14M5 12h14',
+  people: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3',
 }
 const Icon = ({ name }: { name: keyof typeof ICON }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -84,8 +89,8 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
             {greeting()}, {name}
           </h1>
           <p>
-            {today} · {d.kpis.published > 0 ? `Ovog meseca objavljeno je ${d.kpis.published.toLocaleString('sr-Latn-RS')} ${d.kpis.published === 1 ? 'članak' : 'članaka'}` : 'Ovog meseca još nema objavljenih članaka'}
-            {d.kpis.drafts > 0 ? `, a ${d.kpis.drafts.toLocaleString('sr-Latn-RS')} čeka objavu.` : '.'}
+            {today}
+            {d.summary ? ` · ${d.summary}` : ''}
           </p>
           {actions.length > 0 && (
             <div className="kss-hero__actions">
@@ -104,58 +109,47 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
         </svg>
       </section>
 
-      {/* ---------------------------------------------------------------- KPI */}
-      <section className="kss-kpis">
-        <div className="kss-kpi">
-          <span className="kss-kpi__icon"><Icon name="article" /></span>
-          <div>
-            <small>Objavljeno ovog meseca</small>
-            <b>{d.kpis.published.toLocaleString('sr-Latn-RS')}</b>
-            <em>prošli mesec: {d.kpis.prevPublished.toLocaleString('sr-Latn-RS')}</em>
-          </div>
-        </div>
-        <Link className="kss-kpi" href={`${admin}/collections/articles?where[and][0][_status][equals]=draft${d.scope ? `&where[and][1][tenant][equals]=${d.scope.id}` : ''}`}>
-          <span className="kss-kpi__icon kss-kpi__icon--amber"><Icon name="edit" /></span>
-          <div>
-            <small>Nacrti</small>
-            <b>{d.kpis.drafts.toLocaleString('sr-Latn-RS')}</b>
-            <em>čekaju objavu</em>
-          </div>
-        </Link>
-        <div className="kss-kpi">
-          <span className="kss-kpi__icon kss-kpi__icon--green"><Icon name="check" /></span>
-          <div>
-            <small>Ukupno članaka</small>
-            <b>{d.kpis.articles.toLocaleString('sr-Latn-RS')}</b>
-            <em>u arhivi</em>
-          </div>
-        </div>
-        <div className="kss-kpi">
-          <span className="kss-kpi__icon kss-kpi__icon--violet"><Icon name="doc" /></span>
-          <div>
-            <small>Dokumenta</small>
-            <b>{d.kpis.documents.toLocaleString('sr-Latn-RS')}</b>
-            <em>odluke i saopštenja</em>
-          </div>
-        </div>
-      </section>
+      {/* ---------------------------------------------------------------- KPI (samo ono što korisnik uređuje) */}
+      {d.kpis.length > 0 && (
+        <section className="kss-kpis">
+          {d.kpis.map((k) => {
+            const body = (
+              <>
+                <span className={`kss-kpi__icon${k.tone ? ` kss-kpi__icon--${k.tone}` : ''}`}><Icon name={k.icon} /></span>
+                <div>
+                  <small>{k.label}</small>
+                  <b>{k.value.toLocaleString('sr-Latn-RS')}</b>
+                  <em>{k.hint}</em>
+                </div>
+              </>
+            )
+            return k.href ? (
+              <Link key={k.label} className="kss-kpi" href={k.href}>{body}</Link>
+            ) : (
+              <div key={k.label} className="kss-kpi">{body}</div>
+            )
+          })}
+        </section>
+      )}
 
-      {/* ---------------------------------------------------------------- grafikoni */}
-      <section className="kss-grid">
-        <div className="kss-card kss-card--wide">
-          <header>
-            <h2>Objave po mesecima</h2>
-            <span className="kss-legend"><i className="news" /> Vesti <i className="reports" /> Izveštaji</span>
-          </header>
-          <BarChart data={d.months} />
-        </div>
-        <div className="kss-card">
-          <header>
-            <h2>Struktura sadržaja</h2>
-          </header>
-          {d.mix.length ? <Donut segments={d.mix} centerLabel={mixTotalLabel} /> : <p className="kss-muted">Još nema sadržaja.</p>}
-        </div>
-      </section>
+      {/* ---------------------------------------------------------------- grafikoni (samo za one koji pišu vesti) */}
+      {d.showCharts && (
+        <section className="kss-grid">
+          <div className="kss-card kss-card--wide">
+            <header>
+              <h2>Objave po mesecima</h2>
+              <span className="kss-legend"><i className="news" /> Vesti <i className="reports" /> Izveštaji</span>
+            </header>
+            <BarChart data={d.months} />
+          </div>
+          <div className="kss-card">
+            <header>
+              <h2>Struktura sadržaja</h2>
+            </header>
+            {d.mix.length ? <Donut segments={d.mix} centerLabel={mixTotalLabel} /> : <p className="kss-muted">Još nema sadržaja.</p>}
+          </div>
+        </section>
+      )}
 
       {/* ---------------------------------------------------------------- aktivnost + sidebar */}
       <section className="kss-grid kss-grid--b">

@@ -96,7 +96,15 @@ export default buildConfig({
     supportedLanguages: { 'rs-latin': rsLatin },
     fallbackLanguage: 'rs-latin',
     // ispravke prevoda: „Kreiranje novog Dokument" → „Novo: Dokument", „1-10 Od 17" → „1-10 od 17", „Dodaj Stavka" → „Dodaj: Stavka", „<Nema Grupa>" → „–"
-    translations: { 'rs-latin': { general: { creatingNewLabel: 'Novo: {{label}}', of: 'od', noLabel: '–' }, fields: { addLabel: 'Dodaj: {{label}}' } } },
+    translations: { 'rs-latin': { general: {
+          creatingNewLabel: 'Novo: {{label}}',
+          of: 'od',
+          noLabel: '–',
+          // ista stranica se prikazuje i kad nešto ne postoji i kad korisnik nema dozvolu
+          notFound: 'Nije dostupno',
+          nothingFound: 'Stranica nije dostupna',
+          sorryNotFound: 'Ova stranica ne postoji ili nemate dozvolu da je otvorite. Ako vam treba pristup, obratite se administratoru sajta.',
+        }, fields: { addLabel: 'Dodaj: {{label}}' } } },
   },
   collections: withQuickFilters(withMenuVisibility([
     // redosled = redosled grupa u meniju: Sadržaj, Reprezentacije, Takmičenja, Sistem

@@ -2,14 +2,15 @@ import { getTenantFromCookie } from '@payloadcms/plugin-multi-tenant/utilities'
 import type { PayloadRequest, Where } from 'payload'
 
 import type { Match } from '../sports/types'
+import { toLatin } from './latin'
 import { getAdminTenants, type AdminTenant } from './tenants'
 
 type Perm = (collection: string, action: 'create' | 'read') => boolean
 
 export type ActivityItem = {
   id: number
-  type: 'Članak' | 'Dokument' | 'Stranica'
-  collection: 'articles' | 'documents' | 'pages'
+  type: string
+  collection: string
   title: string
   tenant?: AdminTenant
   updatedAt: string
@@ -17,11 +18,17 @@ export type ActivityItem = {
 }
 
 export type TodoItem = { label: string; hint: string; count: number; href: string }
+export type KpiItem = { label: string; value: number; hint: string; icon: 'article' | 'edit' | 'check' | 'doc' | 'people' | 'trophy'; tone?: 'amber' | 'green' | 'violet'; href?: string }
 
 export type DashboardData = {
   tenants: AdminTenant[]
   scope: AdminTenant | null
-  kpis: { published: number; prevPublished: number; drafts: number; articles: number; documents: number }
+  /** kartice sa brojkama: samo za ono što korisnik uređuje (najviše 4) */
+  kpis: KpiItem[]
+  /** rečenica ispod pozdrava */
+  summary: string
+  /** grafikon objava i struktura sadržaja: samo za one koji pišu vesti */
+  showCharts: boolean
   months: { key: string; label: string; news: number; reports: number }[]
   mix: { label: string; value: number; color: string }[]
   activity: ActivityItem[]
@@ -62,18 +69,34 @@ export async function loadDashboard(req: PayloadRequest, can: Perm, adminPath: s
   const published = { _status: { equals: 'published' } } as Where
   const draft = { _status: { equals: 'draft' } } as Where
 
-  const [pubNow, pubPrev, draftA, draftD, draftP, articles, documents, news, reports, pages, teamSeasons] = await Promise.all([
-    count('articles', scoped(published, { publishedAt: { greater_than_equal: monthStart.toISOString() } })),
-    count('articles', scoped(published, { publishedAt: { greater_than_equal: prevStart.toISOString() } }, { publishedAt: { less_than: monthStart.toISOString() } })),
-    count('articles', scoped(draft)),
-    count('documents', scoped(draft)),
-    count('pages', scoped(draft)),
-    count('articles', scoped()),
-    count('documents', scoped()),
-    count('articles', scoped({ kind: { equals: 'news' } })),
-    count('articles', scoped({ kind: { equals: 'match-report' } })),
-    count('pages', scoped()),
-    count('team-seasons', scoped()),
+  // šta korisnik uređuje: tabla prikazuje samo to (urednik dokumenata ne vidi brojke o vestima i sl.)
+  const writes = {
+    articles: can('articles', 'create'),
+    documents: can('documents', 'create'),
+    pages: can('pages', 'create'),
+    teams: can('team-seasons', 'create'),
+    people: can('people', 'create'),
+    organs: can('organ-members', 'create'),
+    competitions: can('competitions', 'create'),
+  }
+  const ifW = (on: boolean, p: () => Promise<number>) => (on ? p() : Promise.resolve(0))
+  const sixMonthsAgo = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 6, now.getUTCDate())).toISOString()
+
+  const [pubNow, pubPrev, draftA, draftD, draftP, articles, documents, news, reports, pages, teamSeasons, people, organs, competitions] = await Promise.all([
+    ifW(writes.articles, () => count('articles', scoped(published, { publishedAt: { greater_than_equal: monthStart.toISOString() } }))),
+    ifW(writes.articles, () => count('articles', scoped(published, { publishedAt: { greater_than_equal: prevStart.toISOString() } }, { publishedAt: { less_than: monthStart.toISOString() } }))),
+    ifW(writes.articles, () => count('articles', scoped(draft))),
+    ifW(writes.documents, () => count('documents', scoped(draft))),
+    ifW(writes.pages, () => count('pages', scoped(draft))),
+    ifW(writes.articles, () => count('articles', scoped())),
+    ifW(writes.documents, () => count('documents', scoped())),
+    ifW(writes.articles, () => count('articles', scoped({ kind: { equals: 'news' } }))),
+    ifW(writes.articles, () => count('articles', scoped({ kind: { equals: 'match-report' } }))),
+    ifW(writes.pages, () => count('pages', scoped())),
+    ifW(writes.teams, () => count('team-seasons', scoped())),
+    ifW(writes.people, () => count('people', scoped())),
+    ifW(writes.organs, () => count('organ-members', scoped())),
+    ifW(writes.competitions, () => count('competitions', scoped())),
   ])
 
   // objave po mesecima (poslednjih 12): jedan upit, grupisanje u memoriji
@@ -81,7 +104,7 @@ export async function loadDashboard(req: PayloadRequest, can: Perm, adminPath: s
     const d = new Date(Date.UTC(chartStart.getUTCFullYear(), chartStart.getUTCMonth() + i, 1))
     return { key: `${d.getUTCFullYear()}-${d.getUTCMonth()}`, label: MONTHS[d.getUTCMonth()], news: 0, reports: 0 }
   })
-  if (can('articles', 'read')) {
+  if (writes.articles) {
     const rows = await payload.find({
       collection: 'articles',
       where: scoped(published, { publishedAt: { greater_than_equal: chartStart.toISOString() } }),
@@ -100,30 +123,43 @@ export async function loadDashboard(req: PayloadRequest, can: Perm, adminPath: s
     }
   }
 
-  // poslednje izmene: članci + dokumenta + stranice
-  const feed = async (collection: ActivityItem['collection'], type: ActivityItem['type']): Promise<ActivityItem[]> => {
-    if (!can(collection, 'read')) return []
+  // poslednje izmene: samo ono što korisnik uređuje; naslovi latinicom (deo sadržaja je ćirilicom)
+  const feed = async (on: boolean, collection: string, type: string, titleOf: string | ((doc: Record<string, unknown>) => string), drafts = false): Promise<ActivityItem[]> => {
+    if (!on) return []
     const res = await payload.find({
-      collection,
+      collection: collection as 'articles',
       where: scoped(),
       sort: '-updatedAt',
       limit: 6,
-      depth: 0,
-      draft: true,
+      depth: typeof titleOf === 'string' ? 0 : 1,
+      ...(drafts ? { draft: true } : {}),
       user,
       overrideAccess: false,
     })
-    return res.docs.map((d) => ({
-      id: d.id,
-      type,
-      collection,
-      title: (d as { title?: string }).title ?? '(bez naslova)',
-      tenant: tenantById.get((d as { tenant?: number }).tenant as number),
-      updatedAt: d.updatedAt,
-      draft: (d as { _status?: string })._status === 'draft',
-    }))
+    return res.docs.map((d) => {
+      const doc = d as unknown as Record<string, unknown>
+      return {
+        id: d.id,
+        type,
+        collection,
+        title: toLatin(String((typeof titleOf === 'string' ? doc[titleOf] : titleOf(doc)) || '(bez naslova)')),
+        tenant: tenantById.get((typeof doc.tenant === 'object' && doc.tenant ? (doc.tenant as { id: number }).id : doc.tenant) as number),
+        updatedAt: d.updatedAt,
+        draft: doc._status === 'draft',
+      }
+    })
   }
-  const activity = (await Promise.all([feed('articles', 'Članak'), feed('documents', 'Dokument'), feed('pages', 'Stranica')]))
+  const activity = (
+    await Promise.all([
+      feed(writes.articles, 'articles', 'Članak', 'title', true),
+      feed(writes.documents, 'documents', 'Dokument', 'title', true),
+      feed(writes.pages, 'pages', 'Stranica', 'title', true),
+      feed(writes.teams, 'team-seasons', 'Selekcija', 'title'),
+      feed(writes.people, 'people', 'Osoba', 'fullName'),
+      // član organa: „Ime Prezime – funkcija"
+      feed(writes.organs, 'organ-members', 'Organ saveza', (d) => [(d.person as { fullName?: string } | null)?.fullName, d.role].filter(Boolean).join(' – ')),
+    ])
+  )
     .flat()
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 8)
@@ -131,21 +167,23 @@ export async function loadDashboard(req: PayloadRequest, can: Perm, adminPath: s
   // za doradu
   const tenantQs = scope ? `&where[and][1][tenant][equals]=${scope.id}` : ''
   const link = (collection: string, field: string, op: string, value: string) => `${adminPath}/collections/${collection}?where[and][0][${field}][${op}]=${value}${tenantQs}`
+  // „bez naslovne slike": samo vesti iz poslednjih 6 meseci (stare uvezene vesti bez slike su očekivane)
   const [noHero, noPhoto, noFile] = await Promise.all([
-    count('articles', scoped({ heroImage: { exists: false } })),
-    count('people', scoped({ photo: { exists: false } })),
-    count('documents', scoped({ file: { exists: false } })),
+    ifW(writes.articles, () => count('articles', scoped({ heroImage: { exists: false } }, { publishedAt: { greater_than_equal: sixMonthsAgo } }))),
+    ifW(writes.people, () => count('people', scoped({ photo: { exists: false } }))),
+    ifW(writes.documents, () => count('documents', scoped({ file: { exists: false } }))),
   ])
+  const drafts = draftA + draftD + draftP
   const todo: TodoItem[] = [
-    { label: 'Nacrti koji čekaju objavu', hint: 'Članci, dokumenta i stranice', count: draftA + draftD + draftP, href: link('articles', '_status', 'equals', 'draft') },
-    { label: 'Članci bez naslovne slike', hint: 'Slike iz starog sajta još nisu uvezene', count: noHero, href: link('articles', 'heroImage', 'exists', 'false') },
+    { label: 'Nacrti koji čekaju objavu', hint: [writes.articles && 'članci', writes.documents && 'dokumenta', writes.pages && 'stranice'].filter(Boolean).join(', '), count: drafts, href: link(draftA ? 'articles' : draftD ? 'documents' : 'pages', '_status', 'equals', 'draft') },
+    { label: 'Nove vesti bez naslovne slike', hint: 'Objavljene u poslednjih 6 meseci', count: noHero, href: `${link('articles', 'heroImage', 'exists', 'false')}&where[and][2][publishedAt][greater_than_equal]=${sixMonthsAgo}` },
     { label: 'Dokumenta bez priloženog fajla', hint: 'Nema PDF-a uz odluku', count: noFile, href: link('documents', 'file', 'exists', 'false') },
     { label: 'Osobe bez fotografije', hint: 'Igrači i treneri reprezentacija', count: noPhoto, href: link('people', 'photo', 'exists', 'false') },
   ].filter((t) => t.count > 0)
 
   // utakmice iz keša (bez novih poziva ka DScore-u)
   let matches: DashboardData['matches'] = null
-  if (can('competitions', 'read')) {
+  if (writes.competitions) {
     const cache = await payload.find({ collection: 'sports-cache', where: { kind: { equals: 'schedule' } }, limit: 80, depth: 0, overrideAccess: true })
     const all: MatchRow[] = []
     let cachedAt: string | null = null
@@ -170,10 +208,40 @@ export async function loadDashboard(req: PayloadRequest, can: Perm, adminPath: s
     { label: 'Selekcije', value: teamSeasons, color: '#8b5cf6' },
   ].filter((m) => m.value > 0)
 
+  const fmt = (n: number) => n.toLocaleString('sr-Latn-RS')
+  const listHref = (collection: string, extra = '') => `${adminPath}/collections/${collection}${extra || (scope ? `?where[and][0][tenant][equals]=${scope.id}` : '')}`
+  const kpis: KpiItem[] = [
+    ...(writes.articles
+      ? [
+          { label: 'Objavljeno ovog meseca', value: pubNow, hint: `prošli mesec: ${fmt(pubPrev)}`, icon: 'article' as const },
+          { label: 'Nacrti', value: draftA, hint: 'čekaju objavu', icon: 'edit' as const, tone: 'amber' as const, href: link('articles', '_status', 'equals', 'draft') },
+          { label: 'Ukupno članaka', value: articles, hint: 'u arhivi', icon: 'check' as const, tone: 'green' as const, href: listHref('articles') },
+        ]
+      : []),
+    ...(writes.documents ? [{ label: 'Dokumenta', value: documents, hint: noFile ? `bez PDF-a: ${fmt(noFile)}` : 'odluke i saopštenja', icon: 'doc' as const, tone: 'violet' as const, href: listHref('documents') }] : []),
+    ...(writes.teams ? [{ label: 'Selekcije', value: teamSeasons, hint: 'reprezentacije po sezonama', icon: 'trophy' as const, tone: 'green' as const, href: listHref('team-seasons') }] : []),
+    ...(writes.people ? [{ label: 'Igrači i treneri', value: people, hint: noPhoto ? `bez fotografije: ${fmt(noPhoto)}` : 'sa fotografijama', icon: 'people' as const, href: listHref('people') }] : []),
+    ...(writes.organs ? [{ label: 'Organi saveza', value: organs, hint: 'članovi i funkcije', icon: 'people' as const, tone: 'violet' as const, href: listHref('organ-members') }] : []),
+    ...(writes.competitions ? [{ label: 'Takmičenja', value: competitions, hint: 'lige i kupovi', icon: 'trophy' as const, tone: 'amber' as const, href: listHref('competitions') }] : []),
+  ].slice(0, 4)
+
+  // rečenica ispod pozdrava: o onome što korisnik radi
+  const summary = writes.articles
+    ? `${pubNow > 0 ? `Ovog meseca objavljeno je ${fmt(pubNow)} ${pubNow === 1 ? 'članak' : 'članaka'}` : 'Ovog meseca još nema objavljenih članaka'}${drafts > 0 ? `, a ${fmt(drafts)} čeka objavu.` : '.'}`
+    : writes.documents
+      ? `U arhivi je ${fmt(documents)} dokumenata${noFile ? `, od toga ${fmt(noFile)} bez priloženog PDF-a` : ''}.`
+      : writes.teams || writes.people
+        ? `${fmt(teamSeasons)} selekcija i ${fmt(people)} igrača i trenera${noPhoto ? `; ${fmt(noPhoto)} još nema fotografiju` : ''}.`
+        : writes.organs
+          ? `Organi saveza: ${fmt(organs)} članova i funkcija.`
+          : ''
+
   return {
     tenants: allTenants,
     scope,
-    kpis: { published: pubNow, prevPublished: pubPrev, drafts: draftA + draftD + draftP, articles, documents },
+    kpis,
+    summary,
+    showCharts: writes.articles,
     months,
     mix,
     activity,
