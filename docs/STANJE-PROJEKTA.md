@@ -36,6 +36,11 @@ Sve `seed:*` skripte preskaču ono što već postoji, pa su bezbedne za ponavlja
 - `leagues` (grupe za meni), `leagues/:id` (liga, timovi, `updatedAt`, `stale`), `leagues/:id/schedule`, `leagues/:id/standings`, `leagues/:id/leaders`, `matches/:id`.
 - Kod: `src/sports/service.ts` (ulaz), `src/sports/dscore/` (javni API i `v1.ts`), `src/sports/ksslive/` (Meridianbet KLS, liga 9001), `src/sports/clubs.ts` (logotipi iz kolekcije Klubovi), `src/sports/cache.ts` (keš u bazi, `stale` kad izvor ne odgovori).
 
+## Uloge
+
+- `docs/uloge-i-dozvole.md`: slučajevi korišćenja po ulozi, matrica dozvola, ekrani i nalazi.
+- Test: `npx playwright test tests/e2e/uloge.e2e.spec.ts --reporter=list` (lokalni CMS mora da radi; koristi instalirani Google Chrome; sam pravi i briše test korisnike, snimke prepisuje u `docs/uloge/`).
+
 ## Admin komponente (`src/admin/components/`)
 
 - `GalleryField.tsx`: polje „Fotografije" u bloku Galerija (zona za prevlačenje, izbor iz biblioteke, redosled).

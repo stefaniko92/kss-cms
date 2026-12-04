@@ -1,0 +1,453 @@
+[
+  {
+    "key": "1-super-admin",
+    "label": "Super administrator",
+    "menu": [
+      "Članci",
+      "Kategorije",
+      "Oznake",
+      "Galerije",
+      "Stranice",
+      "Dokumenta",
+      "Mediji",
+      "Baneri",
+      "Meni",
+      "Događaji",
+      "Sponzori",
+      "Klubovi",
+      "Takmičenja",
+      "Sezone",
+      "Faze takmičenja",
+      "Reprezentacije",
+      "Osobe (igrači i treneri)",
+      "Selekcije (sezone)",
+      "Organi saveza",
+      "Korisnici",
+      "Sajtovi",
+      "Redirekti",
+      "Izgled admina"
+    ],
+    "write": {
+      "articles": "CUD",
+      "categories": "CUD",
+      "tags": "CUD",
+      "media": "CUD",
+      "events": "CUD",
+      "pages": "CUD",
+      "navigation": "CUD",
+      "sponsors": "CUD",
+      "banners": "CUD",
+      "documents": "CUD",
+      "national-teams": "CUD",
+      "people": "CUD",
+      "team-seasons": "CUD",
+      "organ-members": "CUD",
+      "competitions": "CUD",
+      "seasons": "CUD",
+      "competition-phases": "CUD",
+      "clubs": "CUD",
+      "redirects": "CUD",
+      "users": "CUD",
+      "tenants": "CUD"
+    },
+    "ownSiteArticle": null,
+    "otherSiteArticle": null,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "1-super-admin-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "1-super-admin-2-posao.png",
+        "title": "Korisnici (samo super administrator)"
+      }
+    ]
+  },
+  {
+    "key": "2-admin-sajta",
+    "label": "Administrator sajta (kss)",
+    "menu": [
+      "Članci",
+      "Kategorije",
+      "Oznake",
+      "Galerije",
+      "Stranice",
+      "Dokumenta",
+      "Mediji",
+      "Baneri",
+      "Meni",
+      "Događaji",
+      "Sponzori",
+      "Klubovi",
+      "Takmičenja",
+      "Sezone",
+      "Faze takmičenja",
+      "Reprezentacije",
+      "Osobe (igrači i treneri)",
+      "Selekcije (sezone)",
+      "Organi saveza",
+      "Sajtovi",
+      "Redirekti"
+    ],
+    "write": {
+      "articles": "CUD",
+      "categories": "CUD",
+      "tags": "CUD",
+      "media": "CUD",
+      "events": "CUD",
+      "pages": "CUD",
+      "navigation": "CUD",
+      "sponsors": "CUD",
+      "banners": "CUD",
+      "documents": "CUD",
+      "national-teams": "CUD",
+      "people": "CUD",
+      "team-seasons": "CUD",
+      "organ-members": "CUD",
+      "competitions": "CUD",
+      "seasons": "CUD",
+      "competition-phases": "CUD",
+      "clubs": "CU-",
+      "redirects": "CUD",
+      "users": "---",
+      "tenants": "-U-"
+    },
+    "ownSiteArticle": 400,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "2-admin-sajta-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "2-admin-sajta-2-posao.png",
+        "title": "Meni sajta"
+      },
+      {
+        "file": "2-admin-sajta-3-zabranjeno.png",
+        "title": "Pokušaj: Korisnici"
+      }
+    ]
+  },
+  {
+    "key": "3-urednik-vesti",
+    "label": "Urednik vesti (kss)",
+    "menu": [
+      "Članci",
+      "Kategorije",
+      "Oznake",
+      "Galerije",
+      "Mediji",
+      "Događaji",
+      "Klubovi"
+    ],
+    "write": {
+      "articles": "CUD",
+      "categories": "CUD",
+      "tags": "CUD",
+      "media": "CUD",
+      "events": "CUD",
+      "pages": "---",
+      "navigation": "---",
+      "sponsors": "---",
+      "banners": "---",
+      "documents": "---",
+      "national-teams": "---",
+      "people": "---",
+      "team-seasons": "---",
+      "organ-members": "---",
+      "competitions": "---",
+      "seasons": "---",
+      "competition-phases": "---",
+      "clubs": "---",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "---"
+    },
+    "ownSiteArticle": 400,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "3-urednik-vesti-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "3-urednik-vesti-2-posao.png",
+        "title": "Nova vest"
+      },
+      {
+        "file": "3-urednik-vesti-3-zabranjeno.png",
+        "title": "Pokušaj: Novi sponzor"
+      }
+    ]
+  },
+  {
+    "key": "4-urednik-reprezentacija",
+    "label": "Urednik reprezentacija (kss)",
+    "menu": [
+      "Klubovi",
+      "Reprezentacije",
+      "Osobe (igrači i treneri)",
+      "Selekcije (sezone)",
+      "Organi saveza"
+    ],
+    "write": {
+      "articles": "---",
+      "categories": "---",
+      "tags": "---",
+      "media": "---",
+      "events": "---",
+      "pages": "---",
+      "navigation": "---",
+      "sponsors": "---",
+      "banners": "---",
+      "documents": "---",
+      "national-teams": "CUD",
+      "people": "CUD",
+      "team-seasons": "CUD",
+      "organ-members": "CUD",
+      "competitions": "---",
+      "seasons": "---",
+      "competition-phases": "---",
+      "clubs": "---",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "---"
+    },
+    "ownSiteArticle": 403,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "4-urednik-reprezentacija-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "4-urednik-reprezentacija-2-posao.png",
+        "title": "Reprezentacije"
+      },
+      {
+        "file": "4-urednik-reprezentacija-3-zabranjeno.png",
+        "title": "Pokušaj: Nova vest"
+      }
+    ]
+  },
+  {
+    "key": "5-urednik-takmicenja",
+    "label": "Urednik takmičenja (lige)",
+    "menu": [
+      "Članci",
+      "Kategorije",
+      "Oznake",
+      "Galerije",
+      "Dokumenta",
+      "Mediji",
+      "Događaji",
+      "Klubovi",
+      "Takmičenja",
+      "Sezone",
+      "Faze takmičenja"
+    ],
+    "write": {
+      "articles": "CUD",
+      "categories": "CUD",
+      "tags": "CUD",
+      "media": "CUD",
+      "events": "CUD",
+      "pages": "---",
+      "navigation": "---",
+      "sponsors": "---",
+      "banners": "---",
+      "documents": "CUD",
+      "national-teams": "---",
+      "people": "---",
+      "team-seasons": "---",
+      "organ-members": "---",
+      "competitions": "CUD",
+      "seasons": "CUD",
+      "competition-phases": "CUD",
+      "clubs": "CU-",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "---"
+    },
+    "ownSiteArticle": 400,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "5-urednik-takmicenja-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "5-urednik-takmicenja-2-posao.png",
+        "title": "Takmičenja"
+      },
+      {
+        "file": "5-urednik-takmicenja-3-zabranjeno.png",
+        "title": "Pokušaj: Meni sajta"
+      }
+    ]
+  },
+  {
+    "key": "6-urednik-dokumenata",
+    "label": "Urednik dokumenata (kss)",
+    "menu": [
+      "Dokumenta",
+      "Klubovi"
+    ],
+    "write": {
+      "articles": "---",
+      "categories": "---",
+      "tags": "---",
+      "media": "---",
+      "events": "---",
+      "pages": "---",
+      "navigation": "---",
+      "sponsors": "---",
+      "banners": "---",
+      "documents": "CUD",
+      "national-teams": "---",
+      "people": "---",
+      "team-seasons": "---",
+      "organ-members": "---",
+      "competitions": "---",
+      "seasons": "---",
+      "competition-phases": "---",
+      "clubs": "---",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "---"
+    },
+    "ownSiteArticle": 403,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "6-urednik-dokumenata-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "6-urednik-dokumenata-2-posao.png",
+        "title": "Novi dokument"
+      },
+      {
+        "file": "6-urednik-dokumenata-3-zabranjeno.png",
+        "title": "Pokušaj: Otpremanje fajla (PDF)"
+      }
+    ]
+  },
+  {
+    "key": "7-klub-admin",
+    "label": "Klub – administrator (kss)",
+    "menu": [
+      "Članci",
+      "Kategorije",
+      "Oznake",
+      "Galerije",
+      "Stranice",
+      "Mediji",
+      "Baneri",
+      "Meni",
+      "Događaji",
+      "Sponzori",
+      "Klubovi"
+    ],
+    "write": {
+      "articles": "CUD",
+      "categories": "CUD",
+      "tags": "CUD",
+      "media": "CUD",
+      "events": "CUD",
+      "pages": "CUD",
+      "navigation": "CUD",
+      "sponsors": "CUD",
+      "banners": "CUD",
+      "documents": "---",
+      "national-teams": "---",
+      "people": "---",
+      "team-seasons": "---",
+      "organ-members": "---",
+      "competitions": "---",
+      "seasons": "---",
+      "competition-phases": "---",
+      "clubs": "---",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "-U-"
+    },
+    "ownSiteArticle": 400,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "7-klub-admin-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "7-klub-admin-2-posao.png",
+        "title": "Sponzori"
+      },
+      {
+        "file": "7-klub-admin-3-zabranjeno.png",
+        "title": "Pokušaj: Novi dokument"
+      }
+    ]
+  },
+  {
+    "key": "8-klub-urednik",
+    "label": "Klub – urednik (kss)",
+    "menu": [
+      "Članci",
+      "Kategorije",
+      "Oznake",
+      "Galerije",
+      "Mediji",
+      "Događaji",
+      "Klubovi"
+    ],
+    "write": {
+      "articles": "CUD",
+      "categories": "CUD",
+      "tags": "CUD",
+      "media": "CUD",
+      "events": "CUD",
+      "pages": "---",
+      "navigation": "---",
+      "sponsors": "---",
+      "banners": "---",
+      "documents": "---",
+      "national-teams": "---",
+      "people": "---",
+      "team-seasons": "---",
+      "organ-members": "---",
+      "competitions": "---",
+      "seasons": "---",
+      "competition-phases": "---",
+      "clubs": "---",
+      "redirects": "---",
+      "users": "---",
+      "tenants": "---"
+    },
+    "ownSiteArticle": 400,
+    "otherSiteArticle": 403,
+    "mismatches": [],
+    "screenshots": [
+      {
+        "file": "8-klub-urednik-1-pocetna.png",
+        "title": "Početna i meni"
+      },
+      {
+        "file": "8-klub-urednik-2-posao.png",
+        "title": "Nova vest"
+      },
+      {
+        "file": "8-klub-urednik-3-zabranjeno.png",
+        "title": "Pokušaj: Nova stranica"
+      }
+    ]
+  }
+]
