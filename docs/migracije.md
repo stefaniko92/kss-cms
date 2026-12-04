@@ -19,6 +19,12 @@ git add src/migrations && git commit && git push
 
 Deploy sam pokreće `payload migrate` pre nego što nova verzija postane aktivna.
 
+## Skripte na serveru
+
+Skripte (`npm run seed:*`, `latin:organs`, `demo:users`…) na serveru **ne menjaju šemu**: „push" je uključen samo za lokalnu bazu (`localhost`). Ranije su menjale šemu i upisivale oznaku „dev", posle čega je `payload migrate` u deploy-u stajao na pitanju o gubitku podataka; stanje je sređeno sa `docs/sql/003-ocisti-dev-oznaku-i-uskladi-migracije.sql`.
+
+Ako se u logu deploy-a ikad pojavi „It looks like you've run Payload in dev mode", migracije **nisu** izvršene: pokrenuti taj SQL pa ponovo deploy.
+
 ## Pravila
 
 - Migracije se ne pokreću lokalno (`payload migrate`), jer lokalna baza koristi „push“ u razvoju.

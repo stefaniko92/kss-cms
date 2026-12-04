@@ -28,6 +28,7 @@
     "docs:pdf": "tsx tools/md-to-pdf.ts",
     "latin:organs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/organs-to-latin.ts",
     "demo:users": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/demo-users.ts",
+    "db:sql": "node tools/run-sql.mjs",
     "seed:events": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-events.ts",
     "sync:sports": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/sync-sports.ts",
     "verify:access": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/verify-access.ts",
@@ -70,7 +71,7 @@
     "vitest": "4.0.18"
   },
   "engines": {
-    "node": "^18.20.2 || >=20.9.0",
+    "node": ">=22",
     "pnpm": "^9 || ^10 || ^11"
   },
   "pnpm": {

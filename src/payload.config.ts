@@ -65,6 +65,8 @@ function withMenuVisibility(collections: CollectionConfig[]): CollectionConfig[]
   })
 }
 
+const isLocalDb = /@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL || '')
+
 // S3_* ima prednost; AWS_* su imena koja Laravel Cloud ubacuje kad se bucket poveže sa okruženjem
 const s3Env = {
   bucket: process.env.S3_BUCKET || process.env.AWS_BUCKET || '',
@@ -144,8 +146,11 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
       // upravljane baze (Laravel Cloud, Neon…) primaju samo šifrovanu vezu; lokalno ostaje bez SSL-a
-      ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL || '') || process.env.DATABASE_SSL === 'false' ? undefined : true,
+      ssl: isLocalDb || process.env.DATABASE_SSL === 'false' ? undefined : true,
     },
+    // Šemu sama menja („push") samo lokalna baza. Na serveru šemu menjaju isključivo migracije: inače skripte
+    // pokrenute na serveru (seed:*, latin:organs…) upišu oznaku „dev" i sledeći `payload migrate` stane da pita.
+    push: isLocalDb,
   }),
   sharp,
   plugins: [
