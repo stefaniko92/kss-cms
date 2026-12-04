@@ -133,6 +133,8 @@ const emailOf = (r: Role) => `e2e-uloga-${r.key}@kss.localhost`
 
 test.use({ channel: 'chrome', viewport: { width: 1440, height: 1200 } })
 test.describe.configure({ mode: 'serial' })
+// prvo otvaranje stranice u dev režimu ume da potraje (prevođenje)
+test.setTimeout(120_000)
 
 let tenants: Record<string, number> = {}
 

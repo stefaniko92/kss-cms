@@ -9,7 +9,7 @@ Test za svaku ulogu napravi privremenog korisnika, proveri dozvole, pokuša upis
 npx playwright test tests/e2e/uloge.e2e.spec.ts --reporter=list
 ```
 
-Snimci se prepisuju u `docs/uloge/`, a sirovi rezultati u `docs/uloge/rezultati.json`. Test pada ako se dozvole promene u odnosu na očekivane, pa ga treba pokrenuti posle svake izmene uloga.
+Snimci se prepisuju u `docs/uloge/`, a sirovi rezultati u `docs/uloge/rezultati.json`. PDF ovog dokumenta: `npm run docs:pdf -- docs/uloge-i-dozvole.md` (pravi `docs/uloge-i-dozvole.pdf`). Test pada ako se dozvole promene u odnosu na očekivane, pa ga treba pokrenuti posle svake izmene uloga.
 
 ---
 

@@ -25,6 +25,7 @@
     "seed:navigation": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-navigation.ts",
     "export:clubs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/export-clubs.ts",
     "seed:clubs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-clubs.ts",
+    "docs:pdf": "tsx tools/md-to-pdf.ts",
     "seed:events": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-events.ts",
     "sync:sports": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/sync-sports.ts",
     "verify:access": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/verify-access.ts",
