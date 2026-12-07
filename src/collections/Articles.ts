@@ -60,7 +60,7 @@ export const Articles: CollectionConfig = {
               label: 'Tekst',
               admin: {
                 description:
-                  'Slika u tekstu: dugme „Slika“ u traci iznad. Više fotografija: kucaj „/“ i izaberi „Galerija slika“. Sve ostalo je u „Uputstvo“ u traci.',
+                  'Slika u tekstu: dugme „Slika“ u traci iznad. Više fotografija: kucaj „/“ i izaberi „Galerija slika“. Uputstvo: „?“ na desnom kraju trake.',
               },
             },
             // stari model galerije; nova galerija je blok u tekstu

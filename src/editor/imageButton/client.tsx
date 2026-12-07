@@ -20,13 +20,12 @@ const ImageLabel = () => (
 )
 
 const HelpLabel = () => (
-  <span className="kss-toolbar-label" title="Kako dodati slike i galeriju">
+  <span className="kss-toolbar-label" title="Uputstvo: slike i galerija" role="img" aria-label="Uputstvo">
     <svg {...icon}>
       <circle cx="12" cy="12" r="10" />
       <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
       <path d="M12 17h.01" />
     </svg>
-    Uputstvo
   </span>
 )
 
@@ -48,8 +47,14 @@ export const ImageButtonFeatureClient = createClientFeature({
         order: 1,
         items: [
           { key: 'kssImage', label: 'Dodaj sliku', ChildComponent: ImageLabel, onSelect: ({ editor }) => openImageDrawer(editor) },
-          { key: 'kssHelp', label: 'Uputstvo', ChildComponent: HelpLabel, onSelect: () => openEditorHelp() },
         ],
+      },
+      // Posebna grupa sa velikim `order`, da uputstvo stoji na desnom kraju trake.
+      {
+        type: 'buttons',
+        key: 'kssHelp',
+        order: 1000,
+        items: [{ key: 'kssHelp', label: 'Uputstvo', ChildComponent: HelpLabel, onSelect: () => openEditorHelp() }],
       },
     ],
   },

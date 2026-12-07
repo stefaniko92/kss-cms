@@ -1263,11 +1263,14 @@ a.kss-kpi:hover {
   margin-top: 8px;
 }
 
-/* dugmad sa natpisom u traci („Slika“, „Uputstvo“): Payload dugme je fiksno 30px, pa mora da se raširi */
+/* dugmad u traci („Slika“ sa natpisom i „?“ za uputstvo): Payload dugme je fiksno 30px, pa mora da se raširi */
 .rich-text-lexical .toolbar-popup__button.toolbar-popup__button-kssImage,
 .rich-text-lexical .toolbar-popup__button.toolbar-popup__button-kssHelp {
   width: auto;
   padding: 0 10px;
+}
+.rich-text-lexical .fixed-toolbar__group-kssHelp {
+  margin-left: auto;
 }
 .kss-toolbar-label {
   display: inline-flex;
