@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { enforceTenantRole, publishedOrAuthed } from '../access/roles'
 import { legacyFields } from '../fields/legacy'
 import { slugField } from '../fields/slug'
+import { HERO_IMAGE_HINT } from '../editor/imageHint'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -53,7 +54,7 @@ export const Articles: CollectionConfig = {
           label: 'Tekst',
           fields: [
             { name: 'excerpt', type: 'textarea', label: 'Kratak opis' },
-            { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Naslovna slika' },
+            { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Naslovna slika', admin: { description: HERO_IMAGE_HINT } },
             {
               name: 'body',
               type: 'richText',

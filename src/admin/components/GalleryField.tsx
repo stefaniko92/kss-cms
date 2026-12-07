@@ -3,6 +3,8 @@ import { FieldLabel, toast, useConfig, useField } from '@payloadcms/ui'
 import type { UploadFieldClientProps } from 'payload'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
+import { PHOTO_HINT } from '../../editor/imageHint'
+
 type Id = number | string
 type Thumb = { id: Id; url: string; alt: string }
 type MediaDoc = { id: Id; url?: string; alt?: string; filename?: string; mimeType?: string; sizes?: Record<string, { url?: string }> }
@@ -240,6 +242,7 @@ export const GalleryField = ({ path, field }: UploadFieldClientProps) => {
         <div style={{ fontSize: 28, lineHeight: 1, marginBottom: 8, opacity: 0.6 }}>⇪</div>
         <div style={{ fontWeight: 600 }}>{uploading ? `Otpremanje… (preostalo ${uploading})` : 'Prevucite fotografije ovde'}</div>
         <div style={{ fontSize: 13, opacity: 0.7, marginTop: 4 }}>ili kliknite da ih izaberete sa računara (može više odjednom)</div>
+        <div style={{ fontSize: 12, opacity: 0.6, marginTop: 6 }}>{PHOTO_HINT}</div>
         <input
           ref={input}
           type="file"

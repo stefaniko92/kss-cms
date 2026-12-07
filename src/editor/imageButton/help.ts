@@ -1,5 +1,15 @@
+import { HERO_IMAGE_HINT, PHOTO_HINT } from '../imageHint'
+
 /** Uputstvo za urednike (popup iz trake editora). Nativni <dialog>: Esc ga zatvara, uvek je iznad forme. */
 const SECTIONS: { title: string; steps: string[] }[] = [
+  {
+    title: 'Veličina fotografija',
+    steps: [
+      `<b>Naslovna slika:</b> ${HERO_IMAGE_HINT}`,
+      `<b>Slike u tekstu i galeriji:</b> ${PHOTO_HINT}`,
+      'Originale sa fotoaparata (4000 px i više) prvo smanji. Sliku manju od 1600 × 900 px izbegavaj za naslovnu, biće mutna.',
+    ],
+  },
   {
     title: 'Jedna slika u tekstu',
     steps: [

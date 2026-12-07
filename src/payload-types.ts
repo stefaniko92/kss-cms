@@ -176,6 +176,9 @@ export interface Article {
   placement?: ('none' | 'featured' | 'hero-slider') | null;
   publishedAt?: string | null;
   excerpt?: string | null;
+  /**
+   * Preporučeno: 1920 × 1080 px (položeno, 16:9), do 2 MB. Bitan deo slike neka bude u sredini.
+   */
   heroImage?: (number | null) | Media;
   /**
    * Slika u tekstu: dugme „Slika“ u traci iznad. Više fotografija: kucaj „/“ i izaberi „Galerija slika“. Uputstvo: „?“ na desnom kraju trake.
@@ -269,6 +272,8 @@ export interface Tenant {
   createdAt: string;
 }
 /**
+ * Preporučeno: duža strana do 2000 px, do 2 MB po fotografiji.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
