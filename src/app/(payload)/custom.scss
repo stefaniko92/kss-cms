@@ -1263,10 +1263,73 @@ a.kss-kpi:hover {
   margin-top: 8px;
 }
 
-/* dugme „Slika“ u traci: natpis uz ikonicu, da ga urednik odmah vidi */
-.rich-text-lexical .kss-image-button {
-  padding: 0 8px;
+/* dugmad sa natpisom u traci („Slika“, „Uputstvo“): Payload dugme je fiksno 30px, pa mora da se raširi */
+.rich-text-lexical .toolbar-popup__button.toolbar-popup__button-kssImage,
+.rich-text-lexical .toolbar-popup__button.toolbar-popup__button-kssHelp {
+  width: auto;
+  padding: 0 10px;
+}
+.kss-toolbar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* popup sa uputstvom za urednike */
+dialog.kss-help {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--kss-radius-l, 10px);
+  background: #fff;
+  color: #1f2937;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  h3 {
+    margin: 16px 0 6px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .kss-help__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--kss-border, #e5e7eb);
+  }
+  .kss-help__body {
+    overflow-y: auto;
+    padding: 0 20px 20px;
+  }
+  .kss-help__close {
+    border: 0;
+    background: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+  }
 }

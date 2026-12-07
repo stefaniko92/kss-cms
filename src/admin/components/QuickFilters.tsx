@@ -28,7 +28,9 @@ const resolveValue = (v: QuickFilter['value']) => {
 }
 
 // isti oblik koji pravi i ugrađeni "Filteri": { and: [ { polje: { operator: vrednost } } ] }
-const toWhere = (f: QuickFilter): Where => ({ and: [{ [f.field]: { [f.operator]: resolveValue(f.value) } }] })
+const toWhere = (f: QuickFilter): Where => ({
+  and: [f, ...(f.also ? [f.also] : [])].map((c) => ({ [c.field]: { [c.operator]: resolveValue(c.value) } })),
+})
 
 /** Dugmići sa gotovim filterima iznad tabele. Klik primenjuje filter, "Svi" ga poništava. */
 export const QuickFilters = ({ filters }: { filters: QuickFilter[] }) => {
@@ -45,7 +47,8 @@ export const QuickFilters = ({ filters }: { filters: QuickFilter[] }) => {
 
   const isActive = (f: QuickFilter) => {
     const first = current?.and?.[0]?.[f.field]
-    if (!first || current?.and?.length !== 1) return false
+    if (!first || current?.and?.length !== (f.also ? 2 : 1)) return false
+    if (f.also && !current.and[1]?.[f.also.field]) return false
     const [op, val] = Object.entries(first)[0] ?? []
     // dinamične vrednosti (datumi) porede se samo po polju i operatoru
     const dynamic = typeof f.value === 'string' && f.value.startsWith('$') && !['$year', '$lastYear'].includes(f.value)

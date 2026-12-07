@@ -4,7 +4,31 @@ import { createClientFeature } from '@payloadcms/richtext-lexical/client'
 import type { LexicalCommand, LexicalEditor } from '@payloadcms/richtext-lexical/lexical'
 import React from 'react'
 
-const Label = () => <span className="kss-image-button">🖼 Slika</span>
+import { openEditorHelp } from './help'
+
+const icon = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
+
+const ImageLabel = () => (
+  <span className="kss-toolbar-label" title="Dodaj sliku u tekst">
+    <svg {...icon}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+    </svg>
+    Slika
+  </span>
+)
+
+const HelpLabel = () => (
+  <span className="kss-toolbar-label" title="Kako dodati slike i galeriju">
+    <svg {...icon}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+      <path d="M12 17h.01" />
+    </svg>
+    Uputstvo
+  </span>
+)
 
 // Payload ne izvozi komandu koja otvara izbor slike, pa je tražimo po imenu među registrovanim komandama.
 // Ako dugme posle nadogradnje Payload-a ne radi, proveriti ovde.
@@ -22,7 +46,10 @@ export const ImageButtonFeatureClient = createClientFeature({
         type: 'buttons',
         key: 'kssImage',
         order: 1,
-        items: [{ key: 'kssImage', label: 'Dodaj sliku', ChildComponent: Label, onSelect: ({ editor }) => openImageDrawer(editor) }],
+        items: [
+          { key: 'kssImage', label: 'Dodaj sliku', ChildComponent: ImageLabel, onSelect: ({ editor }) => openImageDrawer(editor) },
+          { key: 'kssHelp', label: 'Uputstvo', ChildComponent: HelpLabel, onSelect: () => openEditorHelp() },
+        ],
       },
     ],
   },

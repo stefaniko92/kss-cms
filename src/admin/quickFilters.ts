@@ -4,11 +4,15 @@ import type { CollectionConfig } from 'payload'
  * Gotovi filteri iznad lista u adminu (urednici ne moraju da sklapaju uslove u "Filteri").
  * `value` može biti dinamičan: $now, $weekAgo, $monthStart, $yearStart, $year, $lastYear (računa se pri kliku).
  */
-export type QuickFilter = {
-  label: string
+type Condition = {
   field: string
-  operator: 'equals' | 'not_equals' | 'exists' | 'greater_than_equal' | 'less_than' | 'contains'
+  operator: 'equals' | 'not_equals' | 'exists' | 'greater_than_equal' | 'less_than' | 'contains' | 'not_like'
   value: string | number
+}
+export type QuickFilter = Condition & {
+  label: string
+  /** drugi uslov koji mora da važi uz prvi */
+  also?: Condition
 }
 
 const f = (label: string, field: string, operator: QuickFilter['operator'], value: QuickFilter['value']): QuickFilter => ({ label, field, operator, value })
@@ -69,7 +73,11 @@ export const QUICK_FILTERS: Record<string, QuickFilter[]> = {
     f('Play-out', 'type', 'equals', 'play-out'),
   ],
   media: [
-    f('Slike', 'mimeType', 'contains', 'image'),
+    // logotipi klubova (uvoz `seed:clubs`) zovu se `klub-<id>` i inače zatrpavaju fotografije
+    // (`not_like` ne dodaje džoker sam, zato je `%` u vrednosti)
+    { ...f('Fotografije', 'mimeType', 'contains', 'image'), also: { field: 'filename', operator: 'not_like', value: 'klub-%' } },
+    f('Logotipi klubova', 'filename', 'contains', 'klub-'),
+    f('Sve slike', 'mimeType', 'contains', 'image'),
     f('PDF dokumenta', 'mimeType', 'equals', 'application/pdf'),
     f('Bez alt teksta', 'alt', 'exists', 'false'),
   ],
