@@ -45,33 +45,51 @@ export const Articles: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'publishedAt', type: 'date', label: 'Datum objave', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy. HH:mm' } } },
-    { name: 'excerpt', type: 'textarea', label: 'Kratak opis' },
-    { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Naslovna slika' },
+    // tabovi bez imena: menjaju samo izgled obrasca, ne i bazu
     {
-      name: 'body',
-      type: 'richText',
-      label: 'Tekst',
-      admin: { description: 'Traka sa alatima je gore. Kucaj „/“ za slike, tabele, video, galeriju, citat, dugme i druge blokove.' },
-    },
-    // stari model galerije; nova galerija je blok u tekstu
-    { name: 'gallery', type: 'relationship', relationTo: 'galleries', label: 'Galerija', admin: { hidden: true } },
-    { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true, label: 'Kategorije' },
-    { name: 'tags', type: 'relationship', relationTo: 'tags', hasMany: true, label: 'Oznake' },
-    {
-      type: 'collapsible',
-      label: 'Povezano',
-      fields: [
-        { name: 'nationalTeam', type: 'relationship', relationTo: 'national-teams', label: 'Reprezentacija' },
-        { name: 'competitionPhase', type: 'relationship', relationTo: 'competition-phases', label: 'Takmičenje / faza' },
+      type: 'tabs',
+      tabs: [
         {
-          name: 'dscoreGameId',
-          type: 'number',
-          index: true,
-          label: 'DScore ID utakmice',
-          admin: { description: 'Povezuje izveštaj sa utakmicom u DScore-u.' },
+          label: 'Tekst',
+          fields: [
+            { name: 'excerpt', type: 'textarea', label: 'Kratak opis' },
+            { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Naslovna slika' },
+            {
+              name: 'body',
+              type: 'richText',
+              label: 'Tekst',
+              admin: {
+                description:
+                  'Slika u tekstu: dugme „Slika“ u traci iznad, ili je prevuci / nalepi u tekst. Više fotografija: kucaj „/“ i izaberi „Galerija slika“. Preko „/“ se dodaju i video, tabela, citat i drugi blokovi.',
+              },
+            },
+            // stari model galerije; nova galerija je blok u tekstu
+            { name: 'gallery', type: 'relationship', relationTo: 'galleries', label: 'Galerija', admin: { hidden: true } },
+          ],
+        },
+        {
+          label: 'Kategorije i oznake',
+          fields: [
+            { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true, label: 'Kategorije' },
+            { name: 'tags', type: 'relationship', relationTo: 'tags', hasMany: true, label: 'Oznake' },
+          ],
+        },
+        {
+          label: 'Povezano',
+          fields: [
+            { name: 'nationalTeam', type: 'relationship', relationTo: 'national-teams', label: 'Reprezentacija' },
+            { name: 'competitionPhase', type: 'relationship', relationTo: 'competition-phases', label: 'Takmičenje / faza' },
+            {
+              name: 'dscoreGameId',
+              type: 'number',
+              index: true,
+              label: 'DScore ID utakmice',
+              admin: { description: 'Povezuje izveštaj sa utakmicom u DScore-u.' },
+            },
+            ...legacyFields({ html: true }),
+          ],
         },
       ],
     },
-    ...legacyFields({ html: true }),
   ],
 }

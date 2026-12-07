@@ -1262,3 +1262,11 @@ a.kss-kpi:hover {
 .rich-text-lexical .field-description {
   margin-top: 8px;
 }
+
+/* dugme „Slika“ u traci: natpis uz ikonicu, da ga urednik odmah vidi */
+.rich-text-lexical .kss-image-button {
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}

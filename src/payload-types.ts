@@ -178,7 +178,7 @@ export interface Article {
   excerpt?: string | null;
   heroImage?: (number | null) | Media;
   /**
-   * Traka sa alatima je gore. Kucaj „/“ za slike, tabele, video, galeriju, citat, dugme i druge blokove.
+   * Slika u tekstu: dugme „Slika“ u traci iznad, ili je prevuci / nalepi u tekst. Više fotografija: kucaj „/“ i izaberi „Galerija slika“. Preko „/“ se dodaju i video, tabela, citat i drugi blokovi.
    */
   body?: {
     root: {

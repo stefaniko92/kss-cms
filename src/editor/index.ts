@@ -24,6 +24,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { editorBlocks } from './blocks'
+import { ImageButtonFeature } from './imageButton/server'
 
 /**
  * Glavni uređivač teksta (vesti, stranice, dokumenta, biografije).
@@ -94,5 +95,6 @@ export const kssEditor = lexicalEditor({
       },
     }),
     BlocksFeature({ blocks: editorBlocks }),
+    ImageButtonFeature(),
   ],
 })
