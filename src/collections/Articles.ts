@@ -4,6 +4,7 @@ import { enforceTenantRole, publishedOrAuthed } from '../access/roles'
 import { legacyFields } from '../fields/legacy'
 import { slugField } from '../fields/slug'
 import { HERO_IMAGE_HINT } from '../editor/imageHint'
+import { seoGroup } from '../fields/seo'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -90,6 +91,7 @@ export const Articles: CollectionConfig = {
             ...legacyFields({ html: true }),
           ],
         },
+        { label: 'Pretraga i deljenje', fields: [seoGroup()] },
       ],
     },
   ],

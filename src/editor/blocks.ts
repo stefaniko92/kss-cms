@@ -18,6 +18,36 @@ export const editorBlocks: Block[] = [
     ],
   },
   {
+    slug: 'embed',
+    labels: { singular: 'Ugrađeni sadržaj (Instagram, X, Facebook, TikTok…)', plural: 'Ugrađeni sadržaji' },
+    fields: [
+      {
+        name: 'url',
+        type: 'text',
+        required: true,
+        label: 'Link ka objavi',
+        admin: {
+          placeholder: 'https://www.instagram.com/p/…',
+          description:
+            'Nalepi link objave. Podržano: Instagram, Facebook, X (Twitter), TikTok, Spotify, Google forme i Google mape (link za ugradnju). Kod za ugradnju (HTML) se ne lepi.',
+        },
+        validate: (v: unknown) => {
+          const value = String(v ?? '').trim()
+          if (/[<>]/.test(value) || /^\s*<?(script|iframe|blockquote)/i.test(value)) return 'Nalepi samo link, bez koda za ugradnju.'
+          let host = ''
+          try {
+            host = new URL(value).hostname.replace(/^www\./, '')
+          } catch {
+            return 'Unesi ispravan link (počinje sa https://).'
+          }
+          const ok = ['instagram.com', 'facebook.com', 'fb.watch', 'twitter.com', 'x.com', 'tiktok.com', 'open.spotify.com', 'docs.google.com', 'google.com']
+          return ok.some((d) => host === d || host.endsWith(`.${d}`)) || 'Taj sajt nije podržan. Podržano: Instagram, Facebook, X, TikTok, Spotify, Google forme i mape.'
+        },
+      },
+      { name: 'caption', type: 'text', label: 'Opis ispod objave' },
+    ],
+  },
+  {
     slug: 'gallery',
     labels: { singular: 'Galerija slika', plural: 'Galerije slika' },
     fields: [

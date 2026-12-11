@@ -2,6 +2,7 @@ import * as migration_20261130_224640_baseline from './20261130_224640_baseline'
 import * as migration_20261201_154146_meni from './20261201_154146_meni';
 import * as migration_20261201_221419_klubovi from './20261201_221419_klubovi';
 import * as migration_20261204_224031_uloga_urednik_saveza from './20261204_224031_uloga_urednik_saveza';
+import * as migration_20261211_232253_seo_i_analitika from './20261211_232253_seo_i_analitika';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261204_224031_uloga_urednik_saveza.up,
     down: migration_20261204_224031_uloga_urednik_saveza.down,
-    name: '20261204_224031_uloga_urednik_saveza'
+    name: '20261204_224031_uloga_urednik_saveza',
+  },
+  {
+    up: migration_20261211_232253_seo_i_analitika.up,
+    down: migration_20261211_232253_seo_i_analitika.down,
+    name: '20261211_232253_seo_i_analitika'
   },
 ];

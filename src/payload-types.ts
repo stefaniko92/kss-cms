@@ -213,6 +213,23 @@ export interface Article {
    * Sadržaj kakav je bio u WordPress-u; omogućava ponovnu konverziju.
    */
   legacyHtml?: string | null;
+  /**
+   * Ako ostane prazno, koristi se naslov, kratak opis i naslovna slika.
+   */
+  seo?: {
+    /**
+     * Do 70 znakova.
+     */
+    title?: string | null;
+    /**
+     * Do 200 znakova (idealno oko 150).
+     */
+    description?: string | null;
+    /**
+     * Preporučeno: 1200 × 630 px, do 1 MB. Prikazuje se kad se link podeli na Facebook-u, X-u, Viberu…
+     */
+    image?: (number | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -244,6 +261,35 @@ export interface Tenant {
    */
   adminColor?: string | null;
   logo?: (number | null) | Media;
+  /**
+   * Važi za ceo sajt. Pojedinačne vesti i stranice mogu da imaju svoj naslov, opis i sliku (kartica „Pretraga i deljenje“).
+   */
+  siteMeta?: {
+    /**
+     * Prikazuje se u pretrazi za početnu i za stranice bez svog opisa. Oko 150 znakova.
+     */
+    description?: string | null;
+    /**
+     * Preporučeno: 1200 × 630 px, do 1 MB. Koristi se kad stranica nema svoju sliku.
+     */
+    shareImage?: (number | null) | Media;
+    /**
+     * Iz Google Analytics-a: Admin → Data streams. Prazno = bez merenja.
+     */
+    analyticsId?: string | null;
+    /**
+     * Opciono, umesto Analytics ID-ja ako se meri preko Tag Manager-a.
+     */
+    tagManagerId?: string | null;
+    /**
+     * Samo vrednost iz „content“ (bez celog meta taga).
+     */
+    googleVerification?: string | null;
+    /**
+     * Samo vrednost iz „content“ (bez celog meta taga).
+     */
+    facebookVerification?: string | null;
+  };
   defaultLocale?: ('sr-cyrl' | 'sr-latn') | null;
   navigation?: {
     main?:
@@ -575,6 +621,23 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
+  };
+  /**
+   * Ako ostane prazno, koristi se naslov, kratak opis i naslovna slika.
+   */
+  seo?: {
+    /**
+     * Do 70 znakova.
+     */
+    title?: string | null;
+    /**
+     * Do 200 znakova (idealno oko 150).
+     */
+    description?: string | null;
+    /**
+     * Preporučeno: 1200 × 630 px, do 1 MB. Prikazuje se kad se link podeli na Facebook-u, X-u, Viberu…
+     */
+    image?: (number | null) | Media;
   };
   legacyId?: number | null;
   legacyUrl?: string | null;
@@ -1254,6 +1317,13 @@ export interface ArticlesSelect<T extends boolean = true> {
   legacyId?: T;
   legacyUrl?: T;
   legacyHtml?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1359,6 +1429,13 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         title?: T;
         body?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
       };
   legacyId?: T;
   legacyUrl?: T;
@@ -1783,6 +1860,16 @@ export interface TenantsSelect<T extends boolean = true> {
   secondaryColor?: T;
   adminColor?: T;
   logo?: T;
+  siteMeta?:
+    | T
+    | {
+        description?: T;
+        shareImage?: T;
+        analyticsId?: T;
+        tagManagerId?: T;
+        googleVerification?: T;
+        facebookVerification?: T;
+      };
   defaultLocale?: T;
   navigation?:
     | T

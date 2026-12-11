@@ -2,6 +2,7 @@ import type { Block, CollectionConfig } from 'payload'
 
 import { enforceTenantRole, publishedOrAuthed } from '../access/roles'
 import { legacyFields } from '../fields/legacy'
+import { seoGroup } from '../fields/seo'
 import { slugField } from '../fields/slug'
 
 const blocks: Block[] = [
@@ -76,6 +77,7 @@ export const Pages: CollectionConfig = {
         { name: 'body', type: 'richText', label: 'Content' },
       ],
     },
+    seoGroup(),
     ...legacyFields(),
   ],
 }
