@@ -724,6 +724,10 @@ export interface Banner {
   id: number;
   tenant?: (number | null) | Tenant;
   name: string;
+  /**
+   * Isključi da baner nestane sa sajta, a ostane sačuvan za kasnije. Datumi ispod važe samo dok je baner aktivan.
+   */
+  active?: boolean | null;
   image: number | Media;
   url?: string | null;
   /**
@@ -1537,6 +1541,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface BannersSelect<T extends boolean = true> {
   tenant?: T;
   name?: T;
+  active?: T;
   image?: T;
   url?: T;
   alt?: T;

@@ -36,12 +36,19 @@ export const Sponsors: CollectionConfig = {
 export const Banners: CollectionConfig = {
   slug: 'banners',
   labels: { singular: 'Baner', plural: 'Baneri' },
-  admin: { group: 'Sadržaj', useAsTitle: 'name', defaultColumns: ['name', 'slot', 'order', 'activeFrom', 'activeTo'] },
+  admin: { group: 'Sadržaj', useAsTitle: 'name', defaultColumns: ['name', 'slot', 'active', 'order', 'activeFrom', 'activeTo'] },
   defaultSort: 'order',
   access: { read: () => true },
   hooks: { beforeValidate: [enforceTenantRole('site')] },
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Naziv' },
+    {
+      name: 'active',
+      type: 'checkbox',
+      defaultValue: true,
+      label: 'Aktivan',
+      admin: { position: 'sidebar', description: 'Isključi da baner nestane sa sajta, a ostane sačuvan za kasnije. Datumi ispod važe samo dok je baner aktivan.' },
+    },
     { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Slika' },
     { name: 'url', type: 'text', label: 'Link' },
     { name: 'alt', type: 'text', label: 'Opis slike', admin: { description: 'Za čitače ekrana i kad se slika ne učita' } },
