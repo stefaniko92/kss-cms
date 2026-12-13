@@ -1336,3 +1336,33 @@ dialog.kss-help {
     color: inherit;
   }
 }
+
+/* ------------------------------------------------------------------ meni profila (umesto ikonice naloga) */
+.app-header__account {
+  display: none;
+}
+.kss-profile__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--kss-primary);
+  color: var(--kss-primary-contrast);
+  font-size: 12px;
+  font-weight: 700;
+}
+.kss-profile__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--kss-border);
+  white-space: nowrap;
+  font-size: 12px;
+  strong {
+    font-size: 13px;
+  }
+}

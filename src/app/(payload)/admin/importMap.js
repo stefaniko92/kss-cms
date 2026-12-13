@@ -32,9 +32,11 @@ import { WatchTenantCollection as WatchTenantCollection_1d0591e3cf4f332c83a86da1
 import { ThemePreview as ThemePreview_eca3d94fbcbc4e38a63cfa407f5351e2 } from '../../../admin/components/ThemePreview'
 import { ColorField as ColorField_600a7b2036d5fa9257714b9e0b77fd85 } from '../../../admin/components/ColorField'
 import { ThemeStyle as ThemeStyle_d90208a7512336652d076022ebf33530 } from '../../../admin/components/ThemeStyle'
+import { NoSidebarLogout as NoSidebarLogout_9b7504942b386d449765d615772ef5de } from '../../../admin/components/ProfileMenu'
 import { Icon as Icon_ee23b055e36af2f792f5acea4d3aaff6 } from '../../../admin/components/Logo'
 import { Logo as Logo_ee23b055e36af2f792f5acea4d3aaff6 } from '../../../admin/components/Logo'
 import { SiteChip as SiteChip_2471c5fd914159c575fd00b2eb0196ad } from '../../../admin/components/SiteChip'
+import { ProfileMenu as ProfileMenu_9b7504942b386d449765d615772ef5de } from '../../../admin/components/ProfileMenu'
 import { GlobalViewRedirect as GlobalViewRedirect_d6d5f193a167989e2ee7d14202901e62 } from '@payloadcms/plugin-multi-tenant/rsc'
 import { LoginBrand as LoginBrand_c93d312328c42c8fdaa98a5e1a92238e } from '../../../admin/components/LoginBrand'
 import { TenantSelector as TenantSelector_d6d5f193a167989e2ee7d14202901e62 } from '@payloadcms/plugin-multi-tenant/rsc'
@@ -79,9 +81,11 @@ export const importMap = {
   "/admin/components/ThemePreview#ThemePreview": ThemePreview_eca3d94fbcbc4e38a63cfa407f5351e2,
   "/admin/components/ColorField#ColorField": ColorField_600a7b2036d5fa9257714b9e0b77fd85,
   "/admin/components/ThemeStyle#ThemeStyle": ThemeStyle_d90208a7512336652d076022ebf33530,
+  "/admin/components/ProfileMenu#NoSidebarLogout": NoSidebarLogout_9b7504942b386d449765d615772ef5de,
   "/admin/components/Logo#Icon": Icon_ee23b055e36af2f792f5acea4d3aaff6,
   "/admin/components/Logo#Logo": Logo_ee23b055e36af2f792f5acea4d3aaff6,
   "/admin/components/SiteChip#SiteChip": SiteChip_2471c5fd914159c575fd00b2eb0196ad,
+  "/admin/components/ProfileMenu#ProfileMenu": ProfileMenu_9b7504942b386d449765d615772ef5de,
   "@payloadcms/plugin-multi-tenant/rsc#GlobalViewRedirect": GlobalViewRedirect_d6d5f193a167989e2ee7d14202901e62,
   "/admin/components/LoginBrand#LoginBrand": LoginBrand_c93d312328c42c8fdaa98a5e1a92238e,
   "@payloadcms/plugin-multi-tenant/rsc#TenantSelector": TenantSelector_d6d5f193a167989e2ee7d14202901e62,
