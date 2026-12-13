@@ -65,7 +65,10 @@ function withMenuVisibility(collections: CollectionConfig[]): CollectionConfig[]
   })
 }
 
-const isLocalDb = /@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL || '')
+// Adresa koju Laravel Cloud sam ubacuje (…c-8.aws-eu-central-1.pg.laravel.cloud) ne odgovara SSL sertifikatu
+// baze (*.c-8.eu-central-1.aws.neon.tech), pa se prevodi u taj oblik. Ostale adrese ostaju netaknute.
+const databaseUrl = (process.env.DATABASE_URL || '').replace(/\.(c-\d+)\.aws-([a-z0-9-]+)\.pg\.laravel\.cloud/, '.$1.$2.aws.neon.tech')
+const isLocalDb = /@(localhost|127\.0\.0\.1)[:/]/.test(databaseUrl)
 
 // S3_* ima prednost; AWS_* su imena koja Laravel Cloud ubacuje kad se bucket poveže sa okruženjem
 const s3Env = {
@@ -144,7 +147,7 @@ export default buildConfig({
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL || '',
+      connectionString: databaseUrl,
       // upravljane baze (Laravel Cloud, Neon…) primaju samo šifrovanu vezu; lokalno ostaje bez SSL-a
       ssl: isLocalDb || process.env.DATABASE_SSL === 'false' ? undefined : true,
     },

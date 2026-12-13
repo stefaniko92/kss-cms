@@ -17,6 +17,7 @@
     "import:wp": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-wp.ts",
     "import:pages": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-kss-pages.ts",
     "import:organs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-organs.ts",
+    "media:copy": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/media-copy.ts",
     "media:to-s3": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/media-to-s3.ts",
     "import:documents": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-documents.ts",
     "sync:missing": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/sync-missing.ts",
