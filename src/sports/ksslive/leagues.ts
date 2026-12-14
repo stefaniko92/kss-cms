@@ -35,7 +35,8 @@ export async function fetchKssLiveSchedule(leagueId: number): Promise<{ league: 
   const { utakmice } = await kssLiveGet<{ utakmice: Raw[] }>(`utakmice.php?liga=${def.slug}`)
   const matches: Match[] = utakmice.map((u) => {
     const finished = u.status === 'F'
-    const startsAt = u.termin ? `${u.termin.replace(' ', 'T')}.000000Z` : ''
+    // neodređen termin kss-live šalje kao „0000-00-00 00:00:00“
+    const startsAt = u.termin && !u.termin.startsWith('0000') ? `${u.termin.replace(' ', 'T')}.000000Z` : ''
     return {
       id: matchIdOf(leagueId, num(u.ut_id)),
       leagueId,
@@ -55,7 +56,7 @@ export async function fetchKssLiveSchedule(leagueId: number): Promise<{ league: 
   matches.sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.id - b.id)
   const teams = new Map<number, TeamRef>()
   for (const m of matches) for (const t of [m.home, m.away]) if (!teams.has(t.id)) teams.set(t.id, { id: t.id, name: t.name, logo: null, clubId: null, city: null })
-  const league: League = { id: leagueId, name: def.name, startDate: matches[0]?.startsAt.slice(0, 10) ?? null, visible: true, teamsCount: teams.size, categoryId: def.categoryId, categoryLabel: def.categoryLabel, kssLiveSlug: def.slug, statsEnabled: true }
+  const league: League = { id: leagueId, name: def.name, startDate: matches.find((m) => m.startsAt)?.startsAt.slice(0, 10) ?? null, visible: true, teamsCount: teams.size, categoryId: def.categoryId, categoryLabel: def.categoryLabel, kssLiveSlug: def.slug, statsEnabled: true }
   return { league, matches, teams: [...teams.values()] }
 }
 
